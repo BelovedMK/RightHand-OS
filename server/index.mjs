@@ -44,7 +44,7 @@ const approvalCenterRuntimeVersion = "approval-center-v1";
 const serverDir = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(serverDir, "..");
 const dataDir = join(serverDir, "..", "data");
-const dbPath = join(dataDir, "righthand-os-db.json");
+const dbPath = join(dataDir, "righthand-db.json");
 const execFileAsync = promisify(execFile);
 const schedulerDuplicateWindowMs = 60_000;
 
@@ -328,13 +328,13 @@ function fallbackBlueprint(prompt) {
       name: "Meeting Booker Agent",
       goal: `Book a meeting with ${attendee} tomorrow by finding a free slot and preparing the invite.`,
       trigger: "Manual run",
-      tools: ["Calendar connector", "Memory", "RightHand OS inbox"],
+      tools: ["Calendar connector", "Memory", "RightHand inbox"],
       steps: [
         "Read the approved local demo calendar for tomorrow.",
         "Find open 30-minute slots around existing busy blocks.",
         `Draft a meeting invite for ${attendee}.`,
         "Ask for approval before sending the calendar invite.",
-        "Log the result in the RightHand OS inbox.",
+        "Log the result in the RightHand inbox.",
       ],
       approvals: [
         "No approval needed for reading the local demo calendar.",
@@ -350,13 +350,13 @@ function fallbackBlueprint(prompt) {
       name: "Browser Operator Agent",
       goal: `Prepare a safe browser action plan for ${target} without taking control until approved.`,
       trigger: "Manual run",
-      tools: ["Browser planner", "Browser control", "RightHand OS inbox"],
+      tools: ["Browser planner", "Browser control", "RightHand inbox"],
       steps: [
         `Observe the requested browser target: ${target}.`,
         "Identify the intended navigation, click, typing, or form action.",
         "Draft a step-by-step browser action plan with risk notes.",
         "Ask for approval before any browser click, typing, navigation, or submission.",
-        "Log the approved plan and result in the RightHand OS inbox.",
+        "Log the approved plan and result in the RightHand inbox.",
       ],
       approvals: [
         "No approval needed for drafting a browser action plan.",
@@ -373,13 +373,13 @@ function fallbackBlueprint(prompt) {
       name: "Website Monitor Agent",
       goal: `Monitor ${target} and summarize important changes or updates.`,
       trigger: "Every day at 9:00 AM",
-      tools: ["Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Page reader", "Memory", "RightHand inbox"],
       steps: [
         `Open ${target}.`,
         "Read the main page content and metadata.",
         "Compare the latest page summary with previous memory.",
         "Highlight meaningful changes or issues.",
-        "Create a concise update for the RightHand OS inbox.",
+        "Create a concise update for the RightHand inbox.",
       ],
       approvals: [
         "No approval needed for reading public pages.",
@@ -395,7 +395,7 @@ function fallbackBlueprint(prompt) {
       name: "Job Opportunity Scout",
       goal: "Find relevant job openings and prepare a short application-ready summary.",
       trigger: "Every weekday at 9:00 AM",
-      tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
       steps: [
         "Search job boards and company career pages for matching roles.",
         "Filter by role, location, seniority, and required skills.",
@@ -417,7 +417,7 @@ function fallbackBlueprint(prompt) {
       name: "Competitor Watch Agent",
       goal: "Monitor competitor websites and alert the user when positioning or pricing changes.",
       trigger: "Every Monday at 8:30 AM",
-      tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
       steps: [
         "Visit saved competitor websites.",
         "Read pricing, plans, feature pages, and announcements.",
@@ -439,7 +439,7 @@ function fallbackBlueprint(prompt) {
       name: "Interview Prep Agent",
       goal: "Prepare a focused interview briefing from company information and recent news.",
       trigger: "Manual run before an interview",
-      tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
       steps: [
         "Research the company website, product pages, and recent announcements.",
         "Extract business model, customers, competitors, and current priorities.",
@@ -461,13 +461,13 @@ function fallbackBlueprint(prompt) {
       name: "Email Priority Brief",
       goal: "Summarize important emails and surface actions that need attention.",
       trigger: "Every day at 6:00 PM",
-      tools: ["Email connector", "Memory", "RightHand OS inbox"],
+      tools: ["Email connector", "Memory", "RightHand inbox"],
       steps: [
         "Read unread and starred emails from approved inbox folders.",
         "Identify time-sensitive requests, decisions, and follow-ups.",
         "Group emails by person, project, and urgency.",
         "Draft suggested replies for high-priority messages.",
-        "Send a concise end-of-day email brief to the RightHand OS inbox.",
+        "Send a concise end-of-day email brief to the RightHand inbox.",
       ],
       approvals: [
         "Ask before connecting Gmail or Outlook.",
@@ -482,13 +482,13 @@ function fallbackBlueprint(prompt) {
     name: "Daily AI Launch Monitor",
     goal: "Find new AI product launches every morning and summarize the most useful ones.",
     trigger: "Every day at 8:00 AM",
-    tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+    tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
     steps: [
       "Search trusted sources for new AI product launches.",
       "Open promising pages and extract product details.",
       "Compare against previous launches saved in memory.",
       "Rank the top five by usefulness, novelty, and relevance.",
-      "Create a concise morning brief in the RightHand OS inbox.",
+      "Create a concise morning brief in the RightHand inbox.",
     ],
     approvals: [
       "No approval needed for reading public pages.",
@@ -642,7 +642,7 @@ async function readPublicPage(rawUrl) {
   try {
     const response = await fetch(requestedUrl, {
       headers: {
-        "user-agent": "RightHandOS-MVP/0.1 (+local prototype)",
+        "user-agent": "RightHand-MVP/0.1 (+local prototype)",
         accept: "text/html,text/plain;q=0.9,*/*;q=0.7",
       },
       signal: controller.signal,
@@ -816,7 +816,7 @@ function createBrowserPlanArtifacts(blueprint) {
         risk: details.riskLevel,
         approval: details.approvalGate,
         plan: details.observePlan.join(" -> "),
-        note: "RightHand OS drafted this plan locally. No real browser action was executed.",
+        note: "RightHand drafted this plan locally. No real browser action was executed.",
       },
       createdAt: now,
       updatedAt: now,
@@ -1528,7 +1528,7 @@ const scenarioLibrary = [
 const guidedDemoGuide = {
   title: "Alpha Demo Mode",
   status: "ready",
-  purpose: "A two-minute guided path that proves RightHand OS is an agent OS, not just a chatbot UI.",
+  purpose: "A two-minute guided path that proves RightHand is an agent runtime, not just a chatbot UI.",
   recommendedScenarioId: "book_meeting_mani",
   steps: [
     {
@@ -1579,7 +1579,7 @@ const guidedDemoGuide = {
 const productRoadmap = {
   runtimeVersion: productRoadmapRuntimeVersion,
   vision:
-    "RightHand OS becomes a personal AI operating system that creates the right agent, connects tools, asks for approval, runs work, remembers preferences, and improves over time.",
+    "RightHand becomes a personal AI operating layer that creates the right agent, connects tools, asks for approval, runs work, remembers preferences, and improves over time.",
   currentPhaseId: "phase_3_real_connector_alpha",
   phases: [
     {
@@ -1587,7 +1587,7 @@ const productRoadmap = {
       title: "MVP Foundation",
       status: "complete",
       progress: 100,
-      promise: "Prove the local agent OS foundation end to end.",
+      promise: "Prove the local agent runtime foundation end to end.",
       milestones: [
         {
           label: "Prompt to blueprint",
@@ -1762,8 +1762,8 @@ const productRoadmap = {
       ],
     },
     {
-      id: "phase_5_skill_memory_os",
-      title: "Skill And Memory OS",
+      id: "phase_5_skill_memory_layer",
+      title: "Skill And Memory Layer",
       status: "future",
       progress: 0,
       promise: "Turn repeated work into reusable skills, editable memory, and governed learning loops.",
@@ -1781,7 +1781,7 @@ const productRoadmap = {
         {
           label: "Memory control center",
           status: "next",
-          detail: "Let users inspect, edit, delete, scope, and approve what RightHand OS remembers.",
+          detail: "Let users inspect, edit, delete, scope, and approve what RightHand remembers.",
         },
         {
           label: "Run learning summary",
@@ -1801,8 +1801,8 @@ const productRoadmap = {
       ],
     },
     {
-      id: "phase_6_personal_os",
-      title: "Personal OS",
+      id: "phase_6_personal_operating_layer",
+      title: "Personal Operating Layer",
       status: "future",
       progress: 0,
       promise: "Become the broader Jarvis-style operating layer.",
@@ -1820,12 +1820,12 @@ const productRoadmap = {
         {
           label: "Operator creation",
           status: "next",
-          detail: "Prompt any operator and let RightHand OS assemble the agent.",
+          detail: "Prompt any operator and let RightHand assemble the agent.",
         },
         {
           label: "Voice and mobile",
           status: "next",
-          detail: "Future access surfaces once the core OS is stable.",
+          detail: "Future access surfaces once the core runtime is stable.",
         },
       ],
     },
@@ -1839,10 +1839,10 @@ const productRoadmap = {
         {
           label: "README hero and quick start",
           status: "done",
-          detail: "Explain RightHand OS in five seconds and show install, API, web, test, and build commands.",
+          detail: "Explain RightHand in five seconds and show install, API, web, test, and build commands.",
         },
         {
-          label: "Why RightHand OS",
+          label: "Why RightHand",
           status: "done",
           detail: "Position the product against chatbots, coding agents, and workflow builders without overclaiming.",
         },
@@ -1897,7 +1897,7 @@ const productRoadmap = {
       title: "Contributor Ecosystem",
       status: "future",
       progress: 0,
-      promise: "Let outside builders extend RightHand OS with skills, connectors, examples, and tests.",
+      promise: "Let outside builders extend RightHand with skills, connectors, examples, and tests.",
       milestones: [
         {
           label: "Skill contributor guide",
@@ -1929,7 +1929,7 @@ const nightBuildMode = {
   modeName: "Night Build Mode",
   status: "ready",
   purpose:
-    "A safe handoff contract for long-running local development sessions where RightHand OS keeps improving the MVP foundation while preserving approval boundaries.",
+    "A safe handoff contract for long-running local development sessions where RightHand keeps improving the MVP foundation while preserving approval boundaries.",
   cadence: {
     checkpointEveryMinutes: 30,
     summaryStyle: "short progress summary with files changed, verification, blockers, and next work",
@@ -2352,7 +2352,7 @@ function publicSecurityRuntime() {
     securityRuntimeVersion,
     status: "security_contract_active",
     currentTruth:
-      "RightHand OS now has a visible security runtime contract. It defines secret grants, model routing policy, and sandbox boundaries, while the current alpha still avoids live OAuth, raw token storage, broad browser control, and shell execution.",
+      "RightHand now has a visible security runtime contract. It defines secret grants, model routing policy, and sandbox boundaries, while the current alpha still avoids live OAuth, raw token storage, broad browser control, and shell execution.",
     summary: {
       secretGrants: secretGrants.length,
       browserExposedSecrets: secretGrants.filter((grant) => grant.exposedToBrowser).length,
@@ -2595,7 +2595,7 @@ function publicDeploymentRuntime(securityRuntime = publicSecurityRuntime()) {
     deploymentRuntimeVersion,
     status: "deployment_contract_active",
     currentTruth:
-      "RightHand OS can run as a local alpha today and now has a packaging contract for self-hosted and on-prem paths, but it is not yet a production container or enterprise installer.",
+      "RightHand can run as a local alpha today and now has a packaging contract for self-hosted and on-prem paths, but it is not yet a production container or enterprise installer.",
     summary: {
       packageUnits: packageUnits.length,
       readyPackageUnits,
@@ -2803,7 +2803,7 @@ function publicGovernanceRuntime(db = {}) {
     governanceRuntimeVersion,
     status: "governance_contract_active",
     currentTruth:
-      "RightHand OS has local audit memory and approval ownership today. Governance Runtime now maps admin roles, policy packs, retention rules, approval ownership, and audit export gaps before enterprise RBAC is built.",
+      "RightHand has local audit memory and approval ownership today. Governance Runtime now maps admin roles, policy packs, retention rules, approval ownership, and audit export gaps before enterprise RBAC is built.",
     summary: {
       auditEventTypes: auditEventTypes.length,
       observedAuditTypes: auditEventTypes.filter((event) => event.status === "observed").length,
@@ -2957,7 +2957,7 @@ function publicRuntimeEventStream(db = {}) {
     endpoint: "/api/runtime-events/stream",
     transport: "server_sent_events_snapshot",
     currentTruth:
-      "RightHand OS can emit an SSE-compatible snapshot from the sequenced runtime ledger. This proves the transport contract for visible progress, but it is not a long-lived worker push bus yet.",
+      "RightHand can emit an SSE-compatible snapshot from the sequenced runtime ledger. This proves the transport contract for visible progress, but it is not a long-lived worker push bus yet.",
     summary: {
       replayEvents: ledger.events.length,
       latestSequence: ledger.latestSequence,
@@ -3218,7 +3218,7 @@ function publicAutonomyRuntime(db = {}) {
     autonomyRuntimeVersion,
     status: "autonomy_contract_active",
     currentTruth:
-      "RightHand OS has durable local run traces, approval/resume transitions, scheduler ticks, and proof records. It now has an explicit autonomy contract for event streams, job leases, retries, queues, and crash-safe resume before production background workers exist.",
+      "RightHand has durable local run traces, approval/resume transitions, scheduler ticks, and proof records. It now has an explicit autonomy contract for event streams, job leases, retries, queues, and crash-safe resume before production background workers exist.",
     summary: {
       eventTypes: eventStream.length,
       activeEventTypes: eventStream.filter((event) => event.status === "active_v1").length,
@@ -3598,7 +3598,7 @@ function publicRuntimeKernel(db) {
 
   const deploymentStory = {
     position:
-      "RightHand OS is being built as a local-first agent OS foundation, with a future path to self-hosted and enterprise on-prem deployments.",
+      "RightHand is being built as a local-first agent runtime foundation, with a future path to self-hosted and enterprise on-prem deployments.",
     currentTruth:
       "The current alpha runs on the user's machine with local API, local web app, local data file, local fallback blueprinting, and no mandatory SaaS dependency for the demo runtime.",
     modes: [
@@ -3616,7 +3616,7 @@ function publicRuntimeKernel(db) {
         status: "planned",
         dataLocation: "customer_controlled_server",
         modelStrategy: "bring_your_own_model_keys",
-        detail: "Package the API, database, connectors, and web app so a company can run RightHand OS in its own environment.",
+        detail: "Package the API, database, connectors, and web app so a company can run RightHand in its own environment.",
       },
       {
         id: "enterprise_on_prem",
@@ -3765,7 +3765,7 @@ function publicRuntimeKernel(db) {
     testRunnerRuntimeVersion,
     status: allSafetyReady ? "governed_runtime_active" : "needs_attention",
     thesis:
-      "RightHand OS is not only prompts. The runtime kernel is the governed environment where agents resolve capabilities, use tools, pause for permission, produce artifacts, and leave inspectable proof.",
+      "RightHand is not only prompts. The runtime kernel is the governed environment where agents resolve capabilities, use tools, pause for permission, produce artifacts, and leave inspectable proof.",
     currentTruth:
       "This is a strong local v1 runtime foundation. The next upgrades are live OAuth, durable token vaulting, richer scheduling, streaming execution, and real connector probes.",
     summary: {
@@ -4857,7 +4857,7 @@ function buildConnectorReadinessCatalog({
         providers[0]?.setupSteps?.[0] ??
         family?.nextUnlock ??
         "Record connector proof before enabling more capability.",
-      customerValue: family?.customerValue ?? "Extend RightHand OS with a governed connector path.",
+      customerValue: family?.customerValue ?? "Extend RightHand with a governed connector path.",
       safetyBoundary: family?.safetyBoundary ?? "Keep connector access scoped, inspectable, and approval-gated.",
       blockers,
     };
@@ -6668,7 +6668,7 @@ function publicIntegrationHub(db) {
           id: "research_inbox_delivery",
           label: "Inbox delivery proof",
           status: recommendedSurfaceCoverage?.status === "ready" ? "ready" : "planned",
-          detail: "Keep summaries landing in a customer-facing RightHand OS surface, not the internal console.",
+          detail: "Keep summaries landing in a customer-facing RightHand surface, not the internal console.",
           route: "#/inbox",
           proofCheckId: "product_surface_routes",
         },
@@ -6708,7 +6708,7 @@ function publicIntegrationHub(db) {
           id: "browser_plan_only",
           label: "Plan-only browser work",
           status: latestProofChecks.get("browser_plan_safety")?.status === "passed" ? "ready" : "blocked",
-          detail: "RightHand OS can map browser steps and request approval without controlling a real session.",
+          detail: "RightHand can map browser steps and request approval without controlling a real session.",
           route: "#/permissions",
           proofCheckId: "browser_plan_safety",
         },
@@ -6825,7 +6825,7 @@ function publicIntegrationHub(db) {
       label: "Research to results",
       status:
         families.find((family) => family.id === "research")?.stage === "ready" ? "ready_now" : "staged_next",
-      promise: "Read public sources, structure findings, and deliver them back into the RightHand OS inbox.",
+      promise: "Read public sources, structure findings, and deliver them back into the RightHand inbox.",
       currentState: "Public web reading is available now and remains inside the local-safe runtime boundary.",
       proof:
         latestProofChecks.get("integration_hub_foundation")?.status === "passed"
@@ -6987,10 +6987,10 @@ function publicPortfolioPack(db) {
     portfolioPackRuntimeVersion,
     productRoadmapRuntimeVersion,
     generatedAt: new Date().toISOString(),
-    title: "RightHand OS Portfolio Demo Pack",
-    tagline: "Prompt any operator. RightHand OS turns it into an agent, runs safe work, asks approval, and logs proof.",
+    title: "RightHand Portfolio Demo Pack",
+    tagline: "Prompt any operator. RightHand turns it into an agent, runs safe work, asks approval, and logs proof.",
     elevatorPitch:
-      "RightHand OS is a personal AI operating layer for creating task-specific agents. The alpha proves the core loop locally: prompt to blueprint, capability match, tool/runtime execution, approval gates, artifacts, inbox, memory, and visible build progress.",
+      "RightHand is a personal AI operating layer for creating task-specific agents. The alpha proves the core loop locally: prompt to blueprint, capability match, tool/runtime execution, approval gates, artifacts, inbox, memory, and visible build progress.",
     proofStats: {
       mvpFoundationProgress: 100,
       alphaProductProgress: alphaPhase?.progress ?? 0,
@@ -7011,7 +7011,7 @@ function publicPortfolioPack(db) {
       },
       {
         label: "Plan",
-        detail: "RightHand OS resolves which runtime tools and connectors are available, locked, or approval-gated.",
+        detail: "RightHand resolves which runtime tools and connectors are available, locked, or approval-gated.",
         proof: "Capability Match and Execution Graph show dependencies before work runs.",
       },
       {
@@ -7330,7 +7330,7 @@ function publicCalendarOAuthSandbox(db) {
         id: "user_consent",
         label: "User consent in browser",
         status: "future",
-        detail: "The user explicitly grants read access; RightHand OS does not start OAuth automatically.",
+        detail: "The user explicitly grants read access; RightHand does not start OAuth automatically.",
       },
       {
         id: "receive_auth_code",
@@ -8241,7 +8241,7 @@ function pauseRunForApprovals(run, approvals) {
       ...run.events.slice(0, -1),
       {
         label: "Approval requested",
-        detail: `${approvals.length} action${approvals.length === 1 ? "" : "s"} need human confirmation before RightHand OS continues.`,
+        detail: `${approvals.length} action${approvals.length === 1 ? "" : "s"} need human confirmation before RightHand continues.`,
         icon: "write",
       },
     ],
@@ -8348,7 +8348,7 @@ function createApprovalsForRun({ run, blueprint }) {
         agentId: run.agentId,
         agentName: run.agentName,
         title: action?.title ?? rule.replace(/^ask before\s*/i, "Approve before "),
-        summary: `RightHand OS paused this action because the current run reached this rule: "${rule}".`,
+        summary: `RightHand paused this action because the current run reached this rule: "${rule}".`,
         source: "blueprint_rule",
         actionId: action?.id ?? null,
         actionType: action?.type ?? null,
@@ -8633,7 +8633,7 @@ async function generateWithOpenAI(prompt) {
         {
           role: "system",
           content:
-            "You are RightHand OS's Agent Builder. Convert the user's desired agent into strict JSON only. Do not include markdown. The product creates safe personal/work AI agents with explicit tools, triggers, approvals, and outputs.",
+            "You are RightHand's Agent Builder. Convert the user's desired agent into strict JSON only. Do not include markdown. The product creates safe personal/work AI agents with explicit tools, triggers, approvals, and outputs.",
         },
         {
           role: "user",
@@ -8823,7 +8823,7 @@ async function handleGenerate(req, res) {
     sendJson(res, 200, {
       blueprint: fallbackBlueprint(prompt),
       source: "local",
-      note: "OPENAI_API_KEY is not set, so RightHand OS used the local blueprint generator.",
+      note: "OPENAI_API_KEY is not set, so RightHand used the local blueprint generator.",
     });
     return;
   }
@@ -9258,7 +9258,7 @@ async function handleResumeRun(_req, res, runId) {
       ...currentRun.events,
       {
         label: "Run resumed",
-        detail: "RightHand OS resumed after all requested approvals were granted.",
+        detail: "RightHand resumed after all requested approvals were granted.",
         icon: "done",
       },
       ...actionExecution.events,
@@ -9911,7 +9911,7 @@ const server = http.createServer(async (req, res) => {
 
 if (!disableListen) {
   server.listen(port, host, () => {
-    console.log(`RightHand OS API listening on http://${host}:${port}`);
+    console.log(`RightHand API listening on http://${host}:${port}`);
   });
 }
 

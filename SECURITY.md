@@ -1,6 +1,6 @@
 # Security Policy
 
-RightHand OS is an early local-first alpha. Security matters because the product
+RightHand is an early local-first alpha. Security matters because the product
 is designed to become an agent runtime that can eventually connect to user
 tools, accounts, files, memory, and approvals.
 

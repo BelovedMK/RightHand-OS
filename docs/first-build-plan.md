@@ -1,4 +1,4 @@
-# RightHand OS First Build Plan
+# RightHand First Build Plan
 
 ## Goal
 
@@ -83,7 +83,7 @@ User can run an agent and see the trace of what happened.
 Status:
 
 - API route exists: `/api/runs`
-- runs are persisted in `data/righthand-os-db.json`
+- runs are persisted in `data/righthand-db.json`
 - UI shows the returned run trace
 - runner can fetch and summarize public URLs with the MVP page reader
 - UI shows recent persisted runs
@@ -105,7 +105,7 @@ The product feels like a real tool, not a single-page demo.
 Status:
 
 - API route exists: `/api/agents`
-- saved agent blueprints are persisted in `data/righthand-os-db.json`
+- saved agent blueprints are persisted in `data/righthand-db.json`
 - UI loads saved drafts from the backend registry
 
 ## Phase 5: Polish and Portfolio Demo
@@ -245,7 +245,7 @@ Status:
 - artifact status changes through `draft`, `ready`, `blocked`, and `sent_demo`
 - UI shows artifact fields and status
 
-## Phase 12: RightHand OS Inbox
+## Phase 12: RightHand Inbox
 
 Deliverables:
 
@@ -264,7 +264,7 @@ Status:
 - API route exists: `GET /api/inbox`
 - API route exists: `PATCH /api/inbox/:id`
 - run creation, approval resolution, rejection, and resume update inbox state
-- UI shows RightHand OS Inbox and loads run details when an item is selected
+- UI shows RightHand Inbox and loads run details when an item is selected
 
 ## Phase 13: Tool Runtime Registry
 
@@ -279,7 +279,7 @@ Deliverables:
 
 Success:
 
-RightHand OS starts behaving like a real agent OS: prompts produce blueprints, but
+RightHand starts behaving like a real agent runtime: prompts produce blueprints, but
 registered tools execute typed work with permissions, schemas, logs, and artifacts.
 
 Status:
@@ -303,8 +303,8 @@ Deliverables:
 
 Success:
 
-RightHand OS can explain why a tool was allowed, paused, or blocked before it runs.
-This is a core trust layer for a real agent OS.
+RightHand can explain why a tool was allowed, paused, or blocked before it runs.
+This is a core trust layer for a real agent runtime.
 
 Status:
 
@@ -328,7 +328,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can separate "the agent drafted something" from "the agent is about
+RightHand can separate "the agent drafted something" from "the agent is about
 to do something with it." This is the core bridge between safe planning and real
 execution.
 
@@ -353,7 +353,7 @@ Deliverables:
 
 Success:
 
-RightHand OS looks and behaves like an extensible agent OS. Capabilities are not
+RightHand looks and behaves like an extensible agent runtime. Capabilities are not
 just hardcoded functions; they belong to connector packages with permissions,
 risk, tools, actions, and configuration state.
 
@@ -379,7 +379,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can tell the user which parts of an agent can run today and which
+RightHand can tell the user which parts of an agent can run today and which
 future connectors are required. This keeps the platform honest while still
 showing the full ambition of the agent.
 
@@ -406,7 +406,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can explain the live shape of an agent run. The product no longer
+RightHand can explain the live shape of an agent run. The product no longer
 only shows a log after work happens; it shows the operating graph that connects
 planning, tools, approvals, actions, and output.
 
@@ -432,7 +432,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can add future capabilities through a stable connector contract
+RightHand can add future capabilities through a stable connector contract
 instead of adding each feature as one-off runtime code. This is the required
 foundation before browser control, real calendar, email, and sheets.
 
@@ -461,7 +461,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can explain how browser control will work without taking unsafe
+RightHand can explain how browser control will work without taking unsafe
 control too early. It can create a browser action plan, show risk, pause for
 approval, and record local completion while real click/type/submit execution
 stays locked.
@@ -493,7 +493,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can explain what real account access would require before touching
+RightHand can explain what real account access would require before touching
 any real account. Calendar, email, sheets, and search providers are visible as
 manifests with scopes, risks, approval gates, and connector unlocks.
 
@@ -521,7 +521,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can explain how future long-running development should continue
+RightHand can explain how future long-running development should continue
 without silently crossing into external sends, OAuth, payments, destructive
 operations, or real browser control.
 
@@ -547,7 +547,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can tell the user what is actually testable now. Runtime features
+RightHand can tell the user what is actually testable now. Runtime features
 can pass locally, while OpenAI-specific generation is marked as needing an API
 key until `OPENAI_API_KEY` is connected.
 
@@ -576,7 +576,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can be demoed in a clear two-minute path. A user can choose a
+RightHand can be demoed in a clear two-minute path. A user can choose a
 scenario, generate the agent, run it, review the graph, approve the queued
 action, resume the run, and show the artifact. Other scenarios honestly show
 whether they work now, use local fallback, or require future connectors.
@@ -605,9 +605,9 @@ Deliverables:
 
 Success:
 
-RightHand OS no longer has only MVP progress. The product shows a completed
+RightHand no longer has only MVP progress. The product shows a completed
 Phase 1 foundation and a new active Phase 2 Alpha Product layer, with future
-phases visible so the work keeps moving toward the larger Personal OS vision.
+phases visible so the work keeps moving toward the larger Personal Operating Layer vision.
 
 Status:
 
@@ -616,7 +616,7 @@ Status:
 - UI shows Phase 2 Roadmap
 - Phase 1 shows MVP Foundation complete
 - Phase 2 shows Alpha Product as active
-- future phases include Real Connector Alpha, Runtime Autonomy, and Personal OS
+- future phases include Real Connector Alpha, Runtime Autonomy, and Personal Operating Layer
 
 ## Phase 26: Build Console Surface Separation
 
@@ -630,7 +630,7 @@ Deliverables:
 
 Success:
 
-RightHand OS no longer opens as a development dashboard. The default product
+RightHand no longer opens as a development dashboard. The default product
 surface starts with the agent builder, while MVP progress, roadmap, test center,
 demo mode, and scenario library live behind the Build Console navigation item.
 
@@ -652,7 +652,7 @@ Deliverables:
 
 Success:
 
-The app now behaves more like an operating system. Each sidebar item owns a
+The app now behaves more like an operating layer. Each sidebar item owns a
 real workspace, and the Jarvis-style connected-tools vision has a visible home
 instead of being only a future idea.
 
@@ -676,7 +676,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can explain exactly what is needed before testing real OpenAI
+RightHand can explain exactly what is needed before testing real OpenAI
 generation. Without an API key it remains usable and honest. With an API key,
 the user can explicitly run one live comparison against the local fallback
 blueprint.
@@ -701,7 +701,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can now be explained as a portfolio-ready alpha, not just a local
+RightHand can now be explained as a portfolio-ready alpha, not just a local
 build. The app shows the story, proof, and honest limits in Build Console, while
 the roadmap moves into real connector work starting with read-only calendar
 inspection.
@@ -728,7 +728,7 @@ Deliverables:
 
 Success:
 
-RightHand OS now has the first concrete Real Connector Alpha foundation without
+RightHand now has the first concrete Real Connector Alpha foundation without
 starting a live OAuth flow. The product can show exactly how a real calendar
 connector will read availability safely before any event creation or invite
 send exists.
@@ -753,7 +753,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can now show the exact safe account-linking path before real OAuth is
+RightHand can now show the exact safe account-linking path before real OAuth is
 implemented. The product can prove what is configured, what is missing, and what
 will happen next without crossing into a live Google account flow.
 
@@ -794,7 +794,7 @@ Deliverables:
 
 Success:
 
-RightHand OS now has the next Real Connector Alpha boundary after OAuth sandboxing:
+RightHand now has the next Real Connector Alpha boundary after OAuth sandboxing:
 it can show exactly how event creation will be approved and audited before the
 real connector exists. The contract keeps live writes blocked until encrypted
 token storage, write-scope consent, payload hash approval, and audit proof are
@@ -815,11 +815,11 @@ Deliverables:
 - Build Console surface for runtime layers, kernel loop, runtime modes, safety guardrails, proof checks, and next upgrades
 - Enterprise Control Plane map for permissions, model routing, sandboxing, secrets, memory, audit logs, and admin controls
 - Test Center and executable runner checks for Kernel readiness
-- docs explaining that RightHand OS is a governed runtime, not only prompts
+- docs explaining that RightHand is a governed runtime, not only prompts
 
 Success:
 
-RightHand OS can now explain how agents actually run inside a controlled
+RightHand can now explain how agents actually run inside a controlled
 environment: blueprint intake, capability resolution, policy, tools, artifacts,
 approvals, graph proof, and audit memory. This makes the product direction
 clearer and gives future advanced runtime work a concrete home.
@@ -845,7 +845,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can now speak honestly to the enterprise direction. It is not a
+RightHand can now speak honestly to the enterprise direction. It is not a
 complete enterprise platform yet, but the runtime foundation has a visible path
 for the controls enterprises expect around agent systems.
 
@@ -864,11 +864,11 @@ Deliverables:
 - deployment story inside `runtime-kernel-v1`
 - Build Console panel for local-first, self-hosted, enterprise on-prem, and hybrid controlled-cloud modes
 - tests proving local-first is active while self-hosted/on-prem remain planned
-- docs explaining why the product belongs in the local/enterprise agent OS category
+- docs explaining why the product belongs in the local/enterprise agent runtime category
 
 Success:
 
-RightHand OS can now explain its category clearly: it is not trying to beat Codex
+RightHand can now explain its category clearly: it is not trying to beat Codex
 as a coding agent. It is building toward a local-first agent operating layer
 that can coordinate models, tools, memory, permissions, and proof near the
 user's or company's data.
@@ -893,7 +893,7 @@ Deliverables:
 
 Success:
 
-RightHand OS now has a visible security layer before live connectors. It does not
+RightHand now has a visible security layer before live connectors. It does not
 pretend to have production-grade isolation yet, but it makes the real contract
 clear: secrets are grants, model routing is policy, and sandboxing is an
 explicit boundary that can be hardened later.
@@ -918,7 +918,7 @@ Deliverables:
 
 Success:
 
-RightHand OS can now explain how the local alpha becomes a self-hosted or on-prem
+RightHand can now explain how the local alpha becomes a self-hosted or on-prem
 product without pretending the installer is finished. The packaging path is
 visible: web app, API server, data store, secret vault, worker runtime,
 connector runtime, and audit export.
@@ -945,7 +945,7 @@ Deliverables:
 
 Success:
 
-RightHand OS now has an explicit governance layer. The alpha can say what it logs,
+RightHand now has an explicit governance layer. The alpha can say what it logs,
 who owns approvals locally, which policy packs are active, what retention means
 today, and which enterprise controls remain future work.
 
@@ -972,7 +972,7 @@ Deliverables:
 
 Success:
 
-RightHand OS now has a real autonomy layer to explain how agents can keep work
+RightHand now has a real autonomy layer to explain how agents can keep work
 alive safely. It maps events, leases, retries, queues, and resumes without
 pretending the alpha already has distributed workers, live streaming, or
 crash-safe checkpoint recovery.
@@ -987,18 +987,18 @@ Status:
 - approval and rejected-approval resume contracts are active
 - crash resume, stream resume, sequence ids, dead-letter states, and production worker ownership remain next autonomy work
 
-## Phase 39: Skill And Memory OS Roadmap
+## Phase 39: Skill And Memory Layer Roadmap
 
 Deliverables:
 
-- product roadmap phase for Skill And Memory OS
+- product roadmap phase for Skill And Memory Layer
 - explicit future milestones for skill files, skill registry, skill loader, memory control, run learning summaries, session search, skill tests, and user-approved skill evolution
 - docs noting that Hermes/OpenClaw-style skills are a required future layer, not a forgotten runtime assumption
 
 Success:
 
-RightHand OS now has a named roadmap home for the biggest Hermes insight: the
-agent OS should become more useful over time by turning repeated work into
+RightHand now has a named roadmap home for the biggest Hermes insight: the
+agent runtime should become more useful over time by turning repeated work into
 reusable skills and governed memory. This is roadmap-only for now; no skill
 runtime is implemented in this pause window.
 
@@ -1006,16 +1006,16 @@ runtime is implemented in this pause window.
 
 Why:
 
-RightHand OS is now on GitHub, but an open-source project does not become
+RightHand is now on GitHub, but an open-source project does not become
 understandable just because the source code is public. OpenClaw-style adoption
 needs trust, clarity, installability, demo proof, contribution paths, and a
 simple story that a visitor can understand in a few seconds.
 
 Deliverables:
 
-- stronger README hero that explains RightHand OS in five seconds
+- stronger README hero that explains RightHand in five seconds
 - simple quick start covering `npm install`, `npm run api`, `npm run dev`, `npm test`, and `npm run build`
-- "Why RightHand OS?" section comparing the product with chatbots, coding agents, and workflow builders
+- "Why RightHand?" section comparing the product with chatbots, coding agents, and workflow builders
 - architecture diagram showing command, runtime, connectors, approvals, memory, audit, and UI surfaces
 - roadmap checklist that separates active alpha work from future claims
 - screenshots from the local app
@@ -1041,7 +1041,7 @@ Execution order:
 
 Success:
 
-RightHand OS becomes easy for a stranger to understand, run, trust, and
+RightHand becomes easy for a stranger to understand, run, trust, and
 contribute to. The GitHub repo should feel like a real open-source product
 home, not just a code dump.
 
@@ -1064,7 +1064,7 @@ Prompt:
 Create an agent that finds new AI product launches every morning and gives me a concise summary.
 ```
 
-RightHand OS generates:
+RightHand generates:
 
 - name: Daily AI Launch Monitor
 - trigger: every morning

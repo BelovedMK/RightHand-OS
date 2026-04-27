@@ -1,10 +1,10 @@
-# RightHand OS Product Blueprint
+# RightHand Product Blueprint
 
 ## Product Vision
 
-RightHand OS is a personal AI operating layer where users create AI agents by describing outcomes in natural language.
+RightHand is a personal AI operating layer where users create AI agents by describing outcomes in natural language.
 
-Instead of building workflows manually, the user says what they want done. RightHand OS turns the request into an agent blueprint with tools, triggers, permissions, memory, and logs.
+Instead of building workflows manually, the user says what they want done. RightHand turns the request into an agent blueprint with tools, triggers, permissions, memory, and logs.
 
 ## Positioning
 
@@ -43,7 +43,7 @@ Current tools are either:
 - workflow tools that require technical setup
 - agent frameworks that are developer-heavy
 
-RightHand OS bridges that gap.
+RightHand bridges that gap.
 
 ## Core Workflow
 
@@ -69,7 +69,7 @@ User creates an agent
   -> agent runs
   -> user reviews results
   -> user gives correction or new instruction
-  -> RightHand OS updates the blueprint, memory, rules, or tools
+  -> RightHand updates the blueprint, memory, rules, or tools
   -> a new agent version is saved
 ```
 
@@ -79,7 +79,7 @@ Example:
 User:
 "For the job search agent, ignore senior director roles and prioritize remote PM roles in AI companies."
 
-RightHand OS updates:
+RightHand updates:
 - search filters
 - ranking logic
 - memory note
@@ -106,7 +106,7 @@ Remember that I prefer remote jobs.
 Run this every Monday instead of every day.
 ```
 
-RightHand OS should turn these updates into structured, inspectable changes.
+RightHand should turn these updates into structured, inspectable changes.
 
 ## Agent Blueprint
 
@@ -134,7 +134,7 @@ Each agent should be stored as structured data:
   ],
   "output": {
     "type": "daily_brief",
-    "destination": "RightHand OS inbox"
+    "destination": "RightHand inbox"
   },
   "memory": [
     "User prefers concise summaries.",
@@ -203,7 +203,7 @@ Later:
 - Desktop app
 - Mobile app
 
-Messaging adapters are not the primary way users instruct RightHand OS. The core
+Messaging adapters are not the primary way users instruct RightHand. The core
 instruction surface is the product's own Command experience; external channels
 can become connector adapters later if they unlock real customer value.
 
@@ -220,7 +220,7 @@ These should prove the platform is not one narrow use case:
 
 ## Differentiation
 
-RightHand OS is different because it makes agent creation feel like delegation, not configuration.
+RightHand is different because it makes agent creation feel like delegation, not configuration.
 
 The user should think:
 

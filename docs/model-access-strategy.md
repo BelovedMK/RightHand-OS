@@ -1,4 +1,4 @@
-# RightHand OS Model Access Strategy
+# RightHand Model Access Strategy
 
 ## The Key Product Constraint
 
@@ -11,16 +11,16 @@ Examples:
 - Claude Pro/Max is for using Claude chat.
 - Anthropic API Console billing is separate.
 
-RightHand OS should not assume every user has API credits.
+RightHand should not assume every user has API credits.
 
 ## Product Requirement
 
-RightHand OS must use a provider-agnostic model layer.
+RightHand must use a provider-agnostic model layer.
 
 ```text
-RightHand OS
+RightHand
   -> Model Provider Interface
-      -> RightHand OS managed AI
+      -> RightHand managed AI
       -> Bring your own API key
       -> Local model
       -> Bridge mode later, when safe and supported
@@ -63,9 +63,9 @@ Purpose:
 
 ## Customer Options
 
-### Option 1: RightHand OS Managed AI
+### Option 1: RightHand Managed AI
 
-RightHand OS owns the provider account and charges users through its own pricing.
+RightHand owns the provider account and charges users through its own pricing.
 
 Best for mainstream users.
 
@@ -82,7 +82,7 @@ Best for technical/power users.
 
 Tradeoff:
 
-- lower cost burden for RightHand OS
+- lower cost burden for RightHand
 - higher setup friction for users
 
 ### Option 3: Local Model
@@ -98,14 +98,14 @@ Tradeoff:
 
 ### Option 4: Bridge Mode
 
-RightHand OS connects to an already-authenticated local AI client or runtime.
+RightHand connects to an already-authenticated local AI client or runtime.
 
 This should be treated as later-stage because it depends on provider support,
 security, reliability, and product terms.
 
 ## Implementation Rule
 
-Never build RightHand OS around one provider directly.
+Never build RightHand around one provider directly.
 
 Instead:
 
@@ -118,5 +118,5 @@ Agent Runner
 ```
 
 The rest of the app should not care whether the model came from OpenAI,
-Anthropic, OpenRouter, Ollama, LM Studio, RightHand OS credits, or a future bridge.
+Anthropic, OpenRouter, Ollama, LM Studio, RightHand credits, or a future bridge.
 

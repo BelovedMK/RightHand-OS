@@ -1,11 +1,11 @@
-# RightHand OS
+# RightHand
 
-RightHand OS is an open-source, local-first AI operating system for creating
+RightHand is an open-source, local-first AI agent runtime for creating
 safe agents that use tools, remember context, ask approval, and run real
 workflows.
 
 It is not trying to be another chatbot. The goal is a personal AI runtime where
-you describe the work, RightHand OS turns it into an agent blueprint, checks the
+you describe the work, RightHand turns it into an agent blueprint, checks the
 available tools, pauses risky actions for approval, runs the safe parts, and
 leaves proof you can inspect.
 
@@ -53,19 +53,19 @@ cp .env.example .env
 # Add OPENAI_API_KEY in .env or your shell when you want live blueprint generation.
 ```
 
-Without `OPENAI_API_KEY`, RightHand OS uses a local deterministic fallback so
+Without `OPENAI_API_KEY`, RightHand uses a local deterministic fallback so
 the alpha remains usable.
 
-## Why RightHand OS?
+## Why RightHand?
 
-- Chatbots answer questions. RightHand OS turns intent into an agent blueprint,
+- Chatbots answer questions. RightHand turns intent into an agent blueprint,
   runtime plan, approval queue, action log, and result.
 - Coding agents focus on repos, terminals, tests, and pull-request style work.
-  RightHand OS is aiming at the wider personal/work operating layer around
+  RightHand is aiming at the wider personal/work operating layer around
   tools, connectors, memory, permissions, and background tasks.
-- Workflow builders make users wire nodes manually. RightHand OS starts from
+- Workflow builders make users wire nodes manually. RightHand starts from
   natural language and creates the governed agent structure for the user.
-- Agent frameworks are powerful but often raw. RightHand OS puts product
+- Agent frameworks are powerful but often raw. RightHand puts product
   surfaces around the runtime: Command, Agents, Inbox, Timeline, Permissions,
   Integrations, Accounts, and Build Console.
 
@@ -105,7 +105,7 @@ flowchart LR
 - [x] Contributor guide, security policy, and GitHub issue templates
 - [ ] Token vault preparation and disabled create-event endpoint
 - [ ] Real connector alpha beyond local/OAuth sandboxes
-- [ ] Skill and Memory OS
+- [ ] Skill and Memory Layer
 - [ ] Public demo URL and screenshots
 - [ ] Contributor ecosystem for skills and connectors
 
@@ -259,7 +259,7 @@ Live OpenAI testing is explicit. The app can show readiness without spending API
 credits, and `/api/openai-live-test/run` only makes a live request when the UI
 explicitly triggers it and the API key is configured.
 
-The API persists MVP data in `data/righthand-os-db.json`:
+The API persists MVP data in `data/righthand-db.json`:
 
 - saved agent blueprints
 - connector manifests
@@ -375,7 +375,7 @@ Start with the smallest real agent platform:
 - Night Build Mode can continue local foundational work while keeping external actions blocked.
 - Test Center separates passed runtime checks from local fallback and missing API-key checks.
 - Scenario Library makes demo flows explicit: works now, local fallback, needs OpenAI, or needs connector.
-- Roadmap phases keep MVP Foundation, Alpha Product, Real Connector Alpha, Runtime Autonomy, and Personal OS visible.
+- Roadmap phases keep MVP Foundation, Alpha Product, Real Connector Alpha, Runtime Autonomy, and Personal Operating Layer visible.
 - Build Console keeps founder/development visibility separate from the customer-facing Command Center.
 - Integration Hub defines the path to Jarvis-style capability through connected tools and permission levels.
 - Capability gaps are visible before pretending an agent can run.
@@ -400,7 +400,7 @@ Start with the smallest real agent platform:
 ## Current Scope Guardrail
 
 The current foundation is complete for one clear target: a working personal
-agent OS MVP. The product proves agent creation, runtime execution,
+agent runtime MVP. The product proves agent creation, runtime execution,
 permissioned actions, inspectable results, safe account boundaries, a
 night-build handoff mode, built-in MVP readiness checks, and guided demo
 scenarios before expanding into marketplace, billing, team administration, or
@@ -412,8 +412,8 @@ real account writes.
 - Phase 2: Alpha Product - complete
 - Phase 3: Real Connector Alpha - active, 64% complete
 - Phase 4: Runtime Autonomy - active in parallel with a streaming contract
-- Phase 5: Skill And Memory OS - future
-- Phase 6: Personal OS - future
+- Phase 5: Skill And Memory Layer - future
+- Phase 6: Personal Operating Layer - future
 - Phase 7: Open Source Launch - active, 80% complete
 - Phase 8: Public Demo Website - future
 - Phase 9: Contributor Ecosystem - future
@@ -424,16 +424,16 @@ approval contract are complete; the current unlock is token vault preparation
 plus a disabled create-event endpoint that refuses requests until approval,
 token grant, and payload hash are present.
 
-Hermes/OpenClaw roadmap insight: RightHand OS needs an explicit Skill And Memory
-OS layer before the broader Personal OS phase. This future layer will add skill
+Hermes/OpenClaw roadmap insight: RightHand needs an explicit Skill And Memory
+layer before the broader Personal Operating Layer phase. This future layer will add skill
 files, skill loading, user-editable memory, run learning summaries, session
 search, skill tests, and user-approved skill evolution.
 
 Open-source launch roadmap:
 
-- README hero that explains RightHand OS in five seconds.
+- README hero that explains RightHand in five seconds.
 - Simple quick start for local setup: install, run API, run web app, run tests.
-- "Why RightHand OS?" positioning against chatbots, coding agents, and workflow builders.
+- "Why RightHand?" positioning against chatbots, coding agents, and workflow builders.
 - Architecture diagram showing command, runtime, connectors, approvals, memory, audit, and UI surfaces.
 - Roadmap checklist that separates active alpha work from future claims.
 - Screenshots from the local app.

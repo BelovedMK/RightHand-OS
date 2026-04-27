@@ -1,4 +1,4 @@
-# RightHand OS MVP Architecture
+# RightHand MVP Architecture
 
 ## High-Level System
 
@@ -75,7 +75,7 @@ write logs
 
 ### Model Provider Layer
 
-RightHand OS should not depend directly on one model provider.
+RightHand should not depend directly on one model provider.
 
 The app should call an internal model interface:
 
@@ -86,7 +86,7 @@ model.reason(messages, tools)
 
 Then different providers can sit behind it:
 
-- RightHand OS managed AI
+- RightHand managed AI
 - OpenAI API key
 - Anthropic API key
 - OpenRouter key
@@ -125,7 +125,7 @@ Later tools:
 
 ### Tool Runtime
 
-The tool runtime is the first OpenClaw-like foundation inside RightHand OS.
+The tool runtime is the first OpenClaw-like foundation inside RightHand.
 
 ```text
 blueprint
@@ -428,12 +428,12 @@ The contract does not create, update, delete, or send any real calendar event.
 It keeps live writes blocked until OAuth consent, token vaulting, action-time
 approval, and audit event storage are all implemented and tested.
 
-This keeps Phase 3 honest: RightHand OS can show exactly how a user will connect
+This keeps Phase 3 honest: RightHand can show exactly how a user will connect
 Google Calendar later while still keeping the current local build safe.
 
 ### Executable Test Runner
 
-RightHand OS now has a separate executable regression layer in addition to the
+RightHand now has a separate executable regression layer in addition to the
 readiness-oriented Test Center.
 
 ```text
@@ -538,7 +538,7 @@ Blocked work:
 - real browser control before a safe connector exists
 
 Night Build Mode marks the MVP foundation complete while preserving the product
-boundary: RightHand OS can keep improving the local agent OS foundation, but it
+boundary: RightHand can keep improving the local agent runtime foundation, but it
 cannot silently cross into real external actions.
 
 ### AI Provider And Test Center
@@ -587,7 +587,7 @@ OpenAI when explicitly triggered. Without `OPENAI_API_KEY`, it records a
 
 ### Guided Demo And Scenario Library
 
-The alpha demo layer makes RightHand OS easier to explain and prove. It provides
+The alpha demo layer makes RightHand easier to explain and prove. It provides
 a small library of scenarios, each with an explicit readiness state.
 
 ```text
@@ -631,8 +631,8 @@ MVP Foundation
   -> Alpha Product
   -> Real Connector Alpha
   -> Runtime Autonomy
-  -> Skill And Memory OS
-  -> Personal OS
+  -> Skill And Memory Layer
+  -> Personal Operating Layer
   -> Open Source Launch
   -> Public Demo Website
   -> Contributor Ecosystem
@@ -678,7 +678,7 @@ read-only, OAuth boundary, connector proof, and the write approval contract are
 complete; token vault preparation and a disabled create-event endpoint are the
 current connector unlock.
 
-Hermes/OpenClaw research added one explicit future layer: Skill And Memory OS.
+Hermes/OpenClaw research added one explicit future layer: Skill And Memory Layer.
 This phase covers reusable skill files, a skill registry and loader, memory
 control, run learning summaries, session search, skill tests, and user-approved
 skill evolution. These ideas were partly implied by long-term memory and plugin
@@ -696,7 +696,7 @@ connectors part of the core instruction interface.
 
 ### Product Surface Separation
 
-RightHand OS separates the customer-facing product from the founder/admin
+RightHand separates the customer-facing product from the founder/admin
 development surface.
 
 Customer-facing surfaces:
@@ -730,7 +730,7 @@ operator creation and execution experience.
 
 The Integration Hub is the product home for Jarvis-style connected tools. It
 does not connect every customer account blindly. It shows which tool families
-RightHand OS can support, what each connector unlocks, and which permission level
+RightHand can support, what each connector unlocks, and which permission level
 is allowed.
 
 It also owns the customer-facing readiness board: each connector family should
@@ -762,7 +762,7 @@ Connector families:
 
 Telegram, WhatsApp, Instagram, and similar surfaces are adapters, not the core
 way users instruct the product. The core instruction surface remains
-RightHand OS's own Command experience, with mobile/desktop access later.
+RightHand's own Command experience, with mobile/desktop access later.
 
 The runtime should always resolve the user's goal into required capabilities
 before pretending an agent can act.
@@ -947,7 +947,7 @@ The first artifact type is `calendar_invite`. It stores attendee, date, time,
 duration, location, subject, note, and status. Approval decisions update the
 artifact status from draft to ready, blocked, or sent demo.
 
-### RightHand OS Inbox
+### RightHand Inbox
 
 Every run creates or updates a user-facing inbox item.
 

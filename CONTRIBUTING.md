@@ -1,6 +1,6 @@
-# Contributing to RightHand OS
+# Contributing to RightHand
 
-Thanks for wanting to help. RightHand OS is an early alpha, so the most useful
+Thanks for wanting to help. RightHand is an early alpha, so the most useful
 contributions are the ones that make the agent runtime safer, clearer, and
 easier to understand.
 

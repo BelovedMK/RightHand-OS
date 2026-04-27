@@ -1836,13 +1836,13 @@ const sampleBlueprint: AgentBlueprint = {
   name: "Daily AI Launch Monitor",
   goal: "Find new AI product launches every morning and summarize the most useful ones.",
   trigger: "Every day at 8:00 AM",
-  tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+  tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
   steps: [
     "Search trusted sources for new AI product launches.",
     "Open promising pages and extract product details.",
     "Compare against previous launches saved in memory.",
     "Rank the top five by usefulness, novelty, and relevance.",
-    "Create a concise morning brief in the RightHand OS inbox.",
+    "Create a concise morning brief in the RightHand inbox.",
   ],
   approvals: [
     "No approval needed for reading public pages.",
@@ -1878,7 +1878,7 @@ const runEvents: RunEvent[] = [
   },
   {
     label: "Writing the brief",
-    detail: "Creating a concise summary for the RightHand OS inbox.",
+    detail: "Creating a concise summary for the RightHand inbox.",
     icon: "write",
   },
   {
@@ -1983,13 +1983,13 @@ function buildBlueprint(prompt: string): AgentBlueprint {
       name: "Meeting Booker Agent",
       goal: `Book a meeting with ${attendee} tomorrow by finding a free slot and preparing the invite.`,
       trigger: "Manual run",
-      tools: ["Calendar connector", "Memory", "RightHand OS inbox"],
+      tools: ["Calendar connector", "Memory", "RightHand inbox"],
       steps: [
         "Read the approved local demo calendar for tomorrow.",
         "Find open 30-minute slots around existing busy blocks.",
         `Draft a meeting invite for ${attendee}.`,
         "Ask for approval before sending the calendar invite.",
-        "Log the result in the RightHand OS inbox.",
+        "Log the result in the RightHand inbox.",
       ],
       approvals: [
         "No approval needed for reading the local demo calendar.",
@@ -2005,13 +2005,13 @@ function buildBlueprint(prompt: string): AgentBlueprint {
       name: "Browser Operator Agent",
       goal: `Prepare a safe browser action plan for ${target} without taking control until approved.`,
       trigger: "Manual run",
-      tools: ["Browser planner", "Browser control", "RightHand OS inbox"],
+      tools: ["Browser planner", "Browser control", "RightHand inbox"],
       steps: [
         `Observe the requested browser target: ${target}.`,
         "Identify the intended navigation, click, typing, or form action.",
         "Draft a step-by-step browser action plan with risk notes.",
         "Ask for approval before any browser click, typing, navigation, or submission.",
-        "Log the approved plan and result in the RightHand OS inbox.",
+        "Log the approved plan and result in the RightHand inbox.",
       ],
       approvals: [
         "No approval needed for drafting a browser action plan.",
@@ -2028,13 +2028,13 @@ function buildBlueprint(prompt: string): AgentBlueprint {
       name: "Website Monitor Agent",
       goal: `Monitor ${target} and summarize important changes or updates.`,
       trigger: "Every day at 9:00 AM",
-      tools: ["Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Page reader", "Memory", "RightHand inbox"],
       steps: [
         `Open ${target}.`,
         "Read the main page content and metadata.",
         "Compare the latest page summary with previous memory.",
         "Highlight meaningful changes or issues.",
-        "Create a concise update for the RightHand OS inbox.",
+        "Create a concise update for the RightHand inbox.",
       ],
       approvals: [
         "No approval needed for reading public pages.",
@@ -2050,7 +2050,7 @@ function buildBlueprint(prompt: string): AgentBlueprint {
       name: "Job Opportunity Scout",
       goal: "Find relevant job openings and prepare a short application-ready summary.",
       trigger: "Every weekday at 9:00 AM",
-      tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
       steps: [
         "Search job boards and company career pages for matching roles.",
         "Filter by role, location, seniority, and required skills.",
@@ -2072,7 +2072,7 @@ function buildBlueprint(prompt: string): AgentBlueprint {
       name: "Competitor Watch Agent",
       goal: "Monitor competitor websites and alert the user when positioning or pricing changes.",
       trigger: "Every Monday at 8:30 AM",
-      tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
       steps: [
         "Visit saved competitor websites.",
         "Read pricing, plans, feature pages, and announcements.",
@@ -2094,7 +2094,7 @@ function buildBlueprint(prompt: string): AgentBlueprint {
       name: "Interview Prep Agent",
       goal: "Prepare a focused interview briefing from company information and recent news.",
       trigger: "Manual run before an interview",
-      tools: ["Web search", "Page reader", "Memory", "RightHand OS inbox"],
+      tools: ["Web search", "Page reader", "Memory", "RightHand inbox"],
       steps: [
         "Research the company website, product pages, and recent announcements.",
         "Extract business model, customers, competitors, and current priorities.",
@@ -2429,7 +2429,7 @@ const surfaceHeaders: Record<SurfaceId, { eyebrow: string; title: string }> = {
   },
   timeline: {
     eyebrow: "Run history",
-    title: "Review what RightHand OS has done.",
+    title: "Review what RightHand has done.",
   },
   permissions: {
     eyebrow: "Safety layer",
@@ -2437,7 +2437,7 @@ const surfaceHeaders: Record<SurfaceId, { eyebrow: string; title: string }> = {
   },
   integrations: {
     eyebrow: "Integration hub",
-    title: "Connect the tools that make RightHand OS useful.",
+    title: "Connect the tools that make RightHand useful.",
   },
   accounts: {
     eyebrow: "Account onboarding",
@@ -3517,7 +3517,7 @@ function App() {
   async function generateForPrompt(nextPrompt: string) {
     const trimmedPrompt = nextPrompt.trim();
     if (!trimmedPrompt) {
-      setGenerationError("Describe the agent you want RightHand OS to create.");
+      setGenerationError("Describe the agent you want RightHand to create.");
       return;
     }
 
@@ -3780,7 +3780,7 @@ function App() {
       if (data.ran === 0) {
         if ((data.duplicateSkips?.length ?? 0) > 0) {
           setGenerationNote(
-            `Already ran ${data.duplicateSkips?.length} active agent${data.duplicateSkips?.length === 1 ? "" : "s"} a moment ago, so RightHand OS skipped duplicate runs.`,
+            `Already ran ${data.duplicateSkips?.length} active agent${data.duplicateSkips?.length === 1 ? "" : "s"} a moment ago, so RightHand skipped duplicate runs.`,
           );
         } else {
           setGenerationNote("No active agents to run. Activate a saved agent first.");
@@ -3992,7 +3992,7 @@ function App() {
       return;
     }
     if (!instruction) {
-      setGenerationError("Tell RightHand OS how this agent should change.");
+      setGenerationError("Tell RightHand how this agent should change.");
       return;
     }
 
@@ -4136,8 +4136,8 @@ function App() {
             <Sparkles size={20} />
           </div>
           <div>
-            <strong>RightHand OS</strong>
-            <span>Agent OS</span>
+            <strong>RightHand</strong>
+            <span>Agent runtime</span>
           </div>
         </div>
 
@@ -4164,7 +4164,7 @@ function App() {
           <button
             className={`navItem ${activeSurface === "inbox" ? "active" : ""}`}
             aria-label="Inbox"
-            title="RightHand OS Inbox"
+            title="RightHand Inbox"
             onClick={() => navigateToSurface("inbox")}
           >
             <Inbox size={18} />
@@ -4263,17 +4263,17 @@ function App() {
 
         {activeSurface === "build" ? (
           <>
-        <section className="buildProgress" aria-label="RightHand OS build progress">
+        <section className="buildProgress" aria-label="RightHand build progress">
           <div className="progressHero">
             <div>
               <p className="eyebrow">Project Status</p>
               <h2>
                 {mvpProgress === 100
-                  ? "RightHand OS MVP foundation is complete."
-                  : "RightHand OS MVP is in the runtime foundation stage."}
+                  ? "RightHand MVP foundation is complete."
+                  : "RightHand MVP is in the runtime foundation stage."}
               </h2>
               <p>
-                The fixed scope is to prove a working agent OS loop: prompt to blueprint,
+                The fixed scope is to prove a working agent runtime loop: prompt to blueprint,
                 capability plan, tool execution, approvals, actions, graph trace, safe account
                 boundaries, night-build handoff, and saved results.
               </p>
@@ -4326,7 +4326,7 @@ function App() {
           <div className="scopeGuardrail">
             <div>
               <strong>On track</strong>
-              <span>Core OS runtime, agent creation, approvals, connector foundation, inspectable execution, and safe handoff.</span>
+              <span>Core runtime, agent creation, approvals, connector foundation, inspectable execution, and safe handoff.</span>
             </div>
             <div>
               <strong>Not now</strong>
@@ -4342,7 +4342,7 @@ function App() {
               <h2>{runtimeKernel?.status === "governed_runtime_active" ? "The governed agent runtime is active." : "Runtime Kernel is loading."}</h2>
               <p>
                 {runtimeKernel?.thesis ??
-                  "RightHand OS needs a controlled environment where agents can use tools, apply policy, pause for approval, and leave proof."}
+                  "RightHand needs a controlled environment where agents can use tools, apply policy, pause for approval, and leave proof."}
               </p>
             </div>
             <div className="kernelScore">
@@ -4549,7 +4549,7 @@ function App() {
                 <Globe2 size={18} />
               </div>
               <div className="deploymentStoryLead">
-                <strong>{runtimeKernel?.deploymentStory?.position ?? "Local-first agent OS foundation"}</strong>
+                <strong>{runtimeKernel?.deploymentStory?.position ?? "Local-first agent runtime foundation"}</strong>
                 <span>{runtimeKernel?.deploymentStory?.currentTruth ?? "Deployment story appears after Runtime Kernel loads."}</span>
               </div>
               <div className="deploymentGrid">
@@ -4832,7 +4832,7 @@ function App() {
           </div>
         </section>
 
-        <section className="roadmapLayer" aria-label="RightHand OS product roadmap">
+        <section className="roadmapLayer" aria-label="RightHand product roadmap">
           <div className="roadmapHero">
             <div>
               <p className="eyebrow">Product Roadmap</p>
@@ -4843,7 +4843,7 @@ function App() {
               </h2>
               <p>
                 {productRoadmap?.vision ??
-                  "RightHand OS is moving from MVP foundation into a usable, demo-ready personal AI operating system."}
+                  "RightHand is moving from MVP foundation into a usable, demo-ready personal AI operating layer."}
                 {supportingActivePhase
                   ? ` ${supportingActivePhase.title} is moving in parallel at ${supportingActivePhase.progress}%.`
                   : ""}
@@ -4930,7 +4930,7 @@ function App() {
           <div className="portfolioHero">
             <div>
               <p className="eyebrow">Portfolio Demo Pack</p>
-              <h2>{portfolioPack?.title ?? "RightHand OS Portfolio Demo Pack"}</h2>
+              <h2>{portfolioPack?.title ?? "RightHand Portfolio Demo Pack"}</h2>
               <p>
                 {portfolioPack?.elevatorPitch ??
                   "Packaging the alpha into a crisp demo narrative with proof stats, architecture, and next-phase clarity."}
@@ -5089,7 +5089,7 @@ function App() {
               <strong>{aiProviderStatus?.statusLabel ?? "Checking AI provider"}</strong>
               <p>
                 {aiProviderStatus?.testability ??
-                  "RightHand OS will report whether blueprint generation is using OpenAI or local fallback."}
+                  "RightHand will report whether blueprint generation is using OpenAI or local fallback."}
               </p>
             </div>
             <div className="providerMeta">
@@ -5808,7 +5808,7 @@ function App() {
               <Wand2 size={16} />
               Agent Builder
             </div>
-            <h2>Tell RightHand OS what you want handled.</h2>
+            <h2>Tell RightHand what you want handled.</h2>
             <p>
               It converts your request into a blueprint with trigger, tools, steps,
               approvals, and an execution trace.
@@ -6085,7 +6085,7 @@ function App() {
 
             <article className="inboxPanel">
               <div className="cardHeader compact">
-                <h2>RightHand OS Inbox</h2>
+                <h2>RightHand Inbox</h2>
                 <Inbox size={18} />
               </div>
               {commandRecentInbox.length ? (
@@ -6463,7 +6463,7 @@ function App() {
                   <textarea
                     value={agentEditor.output}
                     onChange={(event) => setAgentEditor((current) => ({ ...current, output: event.target.value }))}
-                    placeholder="What should RightHand OS deliver back?"
+                    placeholder="What should RightHand deliver back?"
                   />
                 </label>
                 <label className="editorField">
@@ -6580,7 +6580,7 @@ function App() {
             </article>
           </section>
         ) : activeSurface === "inbox" ? (
-          <section className="surfaceGrid inboxSurface" aria-label="RightHand OS inbox">
+          <section className="surfaceGrid inboxSurface" aria-label="RightHand inbox">
             {renderProductWorkspaceContract("inbox")}
             <article className="surfacePanel wide">
               <div className="cardHeader compact">
@@ -7852,7 +7852,7 @@ function App() {
               <div className="cardHeader compact">
                 <div>
                   <h2>Integration Readiness</h2>
-                  <small>RightHand OS grows by unlocking safe connector families, not hidden prompts</small>
+                  <small>RightHand grows by unlocking safe connector families, not hidden prompts</small>
                 </div>
                 <PlugZap size={18} />
               </div>
@@ -8952,22 +8952,22 @@ function App() {
   );
 }
 
-type RightHandOSWindow = Window &
+type RightHandWindow = Window &
   typeof globalThis & {
-    __rightHandOSRoot?: Root;
+    __rightHandRoot?: Root;
   };
 
 const rootElement = document.getElementById("root");
 
 if (!rootElement) {
-  throw new Error("RightHand OS root element was not found.");
+  throw new Error("RightHand root element was not found.");
 }
 
-const rightHandOSWindow = window as RightHandOSWindow;
-const rightHandOSRoot = rightHandOSWindow.__rightHandOSRoot ?? createRoot(rootElement);
-rightHandOSWindow.__rightHandOSRoot = rightHandOSRoot;
+const rightHandWindow = window as RightHandWindow;
+const rightHandRoot = rightHandWindow.__rightHandRoot ?? createRoot(rootElement);
+rightHandWindow.__rightHandRoot = rightHandRoot;
 
-rightHandOSRoot.render(
+rightHandRoot.render(
   <StrictMode>
     <App />
   </StrictMode>,
