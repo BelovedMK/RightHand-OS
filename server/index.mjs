@@ -1832,23 +1832,23 @@ const productRoadmap = {
     {
       id: "phase_7_open_source_launch",
       title: "Open Source Launch",
-      status: "future",
-      progress: 0,
+      status: "in_progress",
+      progress: 80,
       promise: "Make the GitHub repo instantly understandable, trustworthy, and easy to run.",
       milestones: [
         {
           label: "README hero and quick start",
-          status: "next",
+          status: "done",
           detail: "Explain RightHand OS in five seconds and show install, API, web, test, and build commands.",
         },
         {
           label: "Why RightHand OS",
-          status: "next",
+          status: "done",
           detail: "Position the product against chatbots, coding agents, and workflow builders without overclaiming.",
         },
         {
           label: "Architecture diagram and roadmap checklist",
-          status: "next",
+          status: "done",
           detail: "Show command, runtime, connectors, approvals, memory, audit, UI surfaces, and honest phase status.",
         },
         {
@@ -1858,8 +1858,8 @@ const productRoadmap = {
         },
         {
           label: "Contribution and security docs",
-          status: "next",
-          detail: "Add CONTRIBUTING.md, SECURITY.md, issue templates, and GitHub topics/tags.",
+          status: "done",
+          detail: "Add CONTRIBUTING.md, SECURITY.md, issue templates, and recommended GitHub topics in the README.",
         },
       ],
     },

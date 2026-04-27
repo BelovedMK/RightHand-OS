@@ -1,8 +1,124 @@
 # RightHand OS
 
-RightHand OS is a personal AI operating system that lets anyone create AI agents by simply describing what they want done.
+RightHand OS is an open-source, local-first AI operating system for creating
+safe agents that use tools, remember context, ask approval, and run real
+workflows.
 
-The core product loop:
+It is not trying to be another chatbot. The goal is a personal AI runtime where
+you describe the work, RightHand OS turns it into an agent blueprint, checks the
+available tools, pauses risky actions for approval, runs the safe parts, and
+leaves proof you can inspect.
+
+Current status: alpha foundation. The app runs locally, uses deterministic
+fallbacks without an API key, and blocks real external writes until connector
+vaulting, approval, and audit controls are ready.
+
+## Quick Start
+
+```bash
+git clone https://github.com/BelovedMK/RightHand-OS.git
+cd RightHand-OS
+npm install
+```
+
+Run the API server:
+
+```bash
+npm run api
+```
+
+In a second terminal, run the web app:
+
+```bash
+npm run dev -- --port 5173
+```
+
+Open:
+
+```text
+http://localhost:5173
+```
+
+Run checks:
+
+```bash
+npm test
+npm run build
+```
+
+Optional live LLM generation:
+
+```bash
+cp .env.example .env
+# Add OPENAI_API_KEY in .env or your shell when you want live blueprint generation.
+```
+
+Without `OPENAI_API_KEY`, RightHand OS uses a local deterministic fallback so
+the alpha remains usable.
+
+## Why RightHand OS?
+
+- Chatbots answer questions. RightHand OS turns intent into an agent blueprint,
+  runtime plan, approval queue, action log, and result.
+- Coding agents focus on repos, terminals, tests, and pull-request style work.
+  RightHand OS is aiming at the wider personal/work operating layer around
+  tools, connectors, memory, permissions, and background tasks.
+- Workflow builders make users wire nodes manually. RightHand OS starts from
+  natural language and creates the governed agent structure for the user.
+- Agent frameworks are powerful but often raw. RightHand OS puts product
+  surfaces around the runtime: Command, Agents, Inbox, Timeline, Permissions,
+  Integrations, Accounts, and Build Console.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  User["User intent"] --> Command["Command workspace"]
+  Command --> Builder["Agent builder"]
+  Builder --> Blueprint["Agent blueprint"]
+  Blueprint --> Runtime["Governed runtime"]
+  Runtime --> Policy["Policy checks"]
+  Runtime --> Tools["Typed tools"]
+  Runtime --> Connectors["Connector registry"]
+  Runtime --> Memory["Memory and notes"]
+  Policy --> Approval["Approval queue"]
+  Tools --> Artifacts["Artifacts and actions"]
+  Connectors --> Accounts["Account boundaries"]
+  Approval --> Resume["Resume or block"]
+  Artifacts --> Inbox["Inbox"]
+  Runtime --> Timeline["Timeline and audit proof"]
+  Timeline --> Build["Build Console proof"]
+```
+
+## Roadmap Checklist
+
+- [x] Prompt-to-blueprint agent builder
+- [x] Local deterministic fallback when no model key is configured
+- [x] Tool registry with input/output schemas
+- [x] Runtime policy checks and approval queue
+- [x] Action artifacts separated from execution
+- [x] Agents, Inbox, Timeline, Permissions, Integrations, Accounts, and Build Console surfaces
+- [x] Test Center and executable local regression runner
+- [x] Runtime kernel, security runtime, governance runtime, deployment runtime, and autonomy runtime contracts
+- [x] GitHub repo, MIT license, and first open-source roadmap
+- [x] Open-source README hero, quick start, why section, architecture diagram, and roadmap checklist
+- [x] Contributor guide, security policy, and GitHub issue templates
+- [ ] Token vault preparation and disabled create-event endpoint
+- [ ] Real connector alpha beyond local/OAuth sandboxes
+- [ ] Skill and Memory OS
+- [ ] Public demo URL and screenshots
+- [ ] Contributor ecosystem for skills and connectors
+
+## Contributing and Security
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Read [SECURITY.md](SECURITY.md) before reporting vulnerabilities or sharing logs.
+- Use GitHub issue templates for bugs, feature requests, connector ideas, and skill ideas.
+- Recommended GitHub topics: `ai-agents`, `agent-runtime`, `local-first`,
+  `personal-ai`, `llm`, `tool-use`, `automation`, `workflow-automation`,
+  `react`, and `typescript`.
+
+## Core Product Loop
 
 ```text
 Describe an agent
@@ -25,8 +141,6 @@ Describe an agent
   -> activate the agent
   -> review logs and results
 ```
-
-RightHand OS is not a chatbot. It is a no-code agent builder for personal and work automation.
 
 ## V1 Promise
 
@@ -300,7 +414,7 @@ real account writes.
 - Phase 4: Runtime Autonomy - active in parallel with a streaming contract
 - Phase 5: Skill And Memory OS - future
 - Phase 6: Personal OS - future
-- Phase 7: Open Source Launch - next
+- Phase 7: Open Source Launch - active, 80% complete
 - Phase 8: Public Demo Website - future
 - Phase 9: Contributor Ecosystem - future
 

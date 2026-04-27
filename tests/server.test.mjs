@@ -816,10 +816,13 @@ test("roadmap moves from alpha packaging into real connector alpha", () => {
   assert.ok(roadmap.phases.some((phase) => phase.id === "phase_7_open_source_launch"));
   assert.ok(roadmap.phases.some((phase) => phase.id === "phase_8_public_demo_website"));
   assert.ok(roadmap.phases.some((phase) => phase.id === "phase_9_contributor_ecosystem"));
+  const openSourceLaunchPhase = roadmap.phases.find((phase) => phase.id === "phase_7_open_source_launch");
+  assert.equal(openSourceLaunchPhase?.status, "in_progress");
+  assert.equal(openSourceLaunchPhase?.progress, 80);
   assert.ok(
-    roadmap.phases
-      .find((phase) => phase.id === "phase_7_open_source_launch")
-      ?.milestones.some((milestone) => milestone.label === "Contribution and security docs"),
+    openSourceLaunchPhase?.milestones.some(
+      (milestone) => milestone.label === "Contribution and security docs" && milestone.status === "done",
+    ),
   );
   assert.equal(roadmap.nextBuild.label, "Token vault and disabled write endpoint");
   assert.equal(roadmap.nextBuild.status, "current");

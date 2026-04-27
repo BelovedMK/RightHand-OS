@@ -1050,9 +1050,11 @@ Status:
 - GitHub repo exists
 - MIT license exists
 - README exists
-- local quick-start commands exist, but need stronger packaging
+- README hero, quick start, why section, architecture diagram, and roadmap checklist are complete
+- `CONTRIBUTING.md`, `SECURITY.md`, and GitHub issue templates are complete
+- recommended GitHub topics are documented in README; repo settings still need to be applied in GitHub
 - tests and build are passing locally
-- screenshots, GIF/video, issue templates, `CONTRIBUTING.md`, `SECURITY.md`, public demo URL, domain, release tags, and contributor ecosystem docs are planned
+- screenshots, GIF/video, public demo URL, domain, release tags, and deeper skill/connector ecosystem docs are planned
 
 ## First Demo Script
 
