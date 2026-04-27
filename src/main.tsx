@@ -1168,6 +1168,41 @@ type TestRunnerResponse = {
       detail: string;
     }[];
   };
+  routeCoverage: {
+    summary: {
+      ready: number;
+      partial: number;
+      blocked: number;
+      notRun: number;
+      integrations: number;
+      accounts: number;
+      permissions: number;
+    };
+    routes: {
+      id: string;
+      label: string;
+      surface: "integrations" | "accounts" | "permissions" | string;
+      route: string;
+      stage: "ready_now" | "staged_next" | "planned" | string;
+      status: "ready" | "partial" | "blocked" | "not_run" | string;
+      nextUnlock: string;
+      customerValue: string;
+      safetyBoundary: string;
+      proofCheckIds: string[];
+      proofCheckLabels: string[];
+      proofChecks: {
+        id: string;
+        label: string;
+        status: "passed" | "failed" | "not_run" | string;
+        detail: string;
+      }[];
+      checksMapped: number;
+      passedChecks: number;
+      recommendedProofScope: ExecutableTestScope;
+      recommendedProofLabel: string;
+      detail: string;
+    }[];
+  };
   surfaceCoverage: {
     summary: {
       ready: number;
@@ -2685,6 +2720,10 @@ function App() {
   const selectedIntegrationProviders = integrationProviders.filter((provider) =>
     (selectedIntegrationFamily?.providerIds ?? []).includes(provider.id),
   );
+  const selectedIntegrationRouteProof =
+    (testRunner?.routeCoverage?.routes ?? []).find(
+      (route) => route.surface === "integrations" && route.id === selectedIntegrationFamily?.id,
+    ) ?? null;
   const accountConnectorCatalog = integrationConnectorCatalog.filter(
     (connector) => connector.recommendedSurface === "accounts",
   );
@@ -2703,10 +2742,18 @@ function App() {
     accountWorkspaceRoutes.find((route) => route.id === focusedAccountWorkspaceRoute?.id) ??
     accountWorkspaceRoutes[0] ??
     null;
+  const selectedAccountRouteProof =
+    (testRunner?.routeCoverage?.routes ?? []).find(
+      (route) => route.surface === "accounts" && route.id === selectedAccountWorkspaceRoute?.id,
+    ) ?? null;
   const selectedPermissionWorkspaceRoute =
     permissionReadinessRoutes.find((route) => route.id === focusedPermissionWorkspaceRoute?.id) ??
     permissionReadinessRoutes[0] ??
     null;
+  const selectedPermissionRouteProof =
+    (testRunner?.routeCoverage?.routes ?? []).find(
+      (route) => route.surface === "permissions" && route.id === selectedPermissionWorkspaceRoute?.id,
+    ) ?? null;
   const commandShortcuts = [
     {
       surface: "agents" as const,
@@ -7124,6 +7171,48 @@ function App() {
                       </button>
                     </div>
                   </div>
+                  {selectedAccountRouteProof ? (
+                    <div className="integrationFocusGroup">
+                      <div className="cardHeader compact">
+                        <div>
+                          <strong>Focused Proof Lane</strong>
+                          <small>{selectedAccountRouteProof.recommendedProofLabel}</small>
+                        </div>
+                        <div className={`proofBadge ${selectedAccountRouteProof.status}`}>
+                          <strong>{surfaceCoverageStatusLabel(selectedAccountRouteProof.status)}</strong>
+                          <span>
+                            {selectedAccountRouteProof.passedChecks}/{selectedAccountRouteProof.proofCheckIds.length} checks
+                          </span>
+                        </div>
+                      </div>
+                      <p>{selectedAccountRouteProof.detail}</p>
+                      <div className="proofChecklist">
+                        {selectedAccountRouteProof.proofChecks.map((check) => (
+                          <div
+                            className={`proofItem ${
+                              check.status === "passed"
+                                ? "passed"
+                                : check.status === "not_run"
+                                  ? "pending"
+                                  : "failed"
+                            }`}
+                            key={`accounts-proof-${check.id}`}
+                          >
+                            <strong>{check.label}</strong>
+                            <span>{check.detail}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <button
+                        className="secondaryButton compactButton"
+                        onClick={() => void runExecutableTestRunner(selectedAccountRouteProof.recommendedProofScope)}
+                        disabled={runningExecutableTests}
+                      >
+                        <CirclePlay size={16} />
+                        {runningExecutableTests ? "Running..." : `Run ${selectedAccountRouteProof.recommendedProofLabel}`}
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               </article>
             ) : null}
@@ -7659,6 +7748,48 @@ function App() {
                       </button>
                     </div>
                   </div>
+                  {selectedPermissionRouteProof ? (
+                    <div className="integrationFocusGroup">
+                      <div className="cardHeader compact">
+                        <div>
+                          <strong>Focused Proof Lane</strong>
+                          <small>{selectedPermissionRouteProof.recommendedProofLabel}</small>
+                        </div>
+                        <div className={`proofBadge ${selectedPermissionRouteProof.status}`}>
+                          <strong>{surfaceCoverageStatusLabel(selectedPermissionRouteProof.status)}</strong>
+                          <span>
+                            {selectedPermissionRouteProof.passedChecks}/{selectedPermissionRouteProof.proofCheckIds.length} checks
+                          </span>
+                        </div>
+                      </div>
+                      <p>{selectedPermissionRouteProof.detail}</p>
+                      <div className="proofChecklist">
+                        {selectedPermissionRouteProof.proofChecks.map((check) => (
+                          <div
+                            className={`proofItem ${
+                              check.status === "passed"
+                                ? "passed"
+                                : check.status === "not_run"
+                                  ? "pending"
+                                  : "failed"
+                            }`}
+                            key={`permissions-proof-${check.id}`}
+                          >
+                            <strong>{check.label}</strong>
+                            <span>{check.detail}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <button
+                        className="secondaryButton compactButton"
+                        onClick={() => void runExecutableTestRunner(selectedPermissionRouteProof.recommendedProofScope)}
+                        disabled={runningExecutableTests}
+                      >
+                        <CirclePlay size={16} />
+                        {runningExecutableTests ? "Running..." : `Run ${selectedPermissionRouteProof.recommendedProofLabel}`}
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               </article>
             ) : null}
@@ -7882,6 +8013,41 @@ function App() {
                           </div>
                         ))}
                       </div>
+                      {selectedIntegrationRouteProof ? (
+                        <div className="integrationFocusGroup">
+                          <div className="cardHeader compact">
+                            <div>
+                              <strong>Focused Proof Lane</strong>
+                              <small>{selectedIntegrationRouteProof.recommendedProofLabel}</small>
+                            </div>
+                            <div className={`proofBadge ${selectedIntegrationRouteProof.status}`}>
+                              <strong>{surfaceCoverageStatusLabel(selectedIntegrationRouteProof.status)}</strong>
+                              <span>
+                                {selectedIntegrationRouteProof.passedChecks}/
+                                {selectedIntegrationRouteProof.proofCheckIds.length} checks
+                              </span>
+                            </div>
+                          </div>
+                          <p>{selectedIntegrationRouteProof.detail}</p>
+                          <div className="proofChecklist">
+                            {selectedIntegrationRouteProof.proofChecks.map((check) => (
+                              <div
+                                className={`proofItem ${
+                                  check.status === "passed"
+                                    ? "passed"
+                                    : check.status === "not_run"
+                                      ? "pending"
+                                      : "failed"
+                                }`}
+                                key={`integrations-proof-${check.id}`}
+                              >
+                                <strong>{check.label}</strong>
+                                <span>{check.detail}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
                     <div className="integrationWorkspaceColumn">
                       <div className="integrationFocusGroup">
