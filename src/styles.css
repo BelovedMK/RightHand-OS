@@ -1,0 +1,4988 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #06080d;
+  color: #eef4ff;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(40, 180, 165, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 180, 165, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 18% 18%, rgba(15, 118, 110, 0.28), transparent 30%),
+    radial-gradient(circle at 82% 5%, rgba(190, 118, 36, 0.18), transparent 28%),
+    #06080d;
+  background-size:
+    34px 34px,
+    34px 34px,
+    auto,
+    auto;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.sidebar {
+  border-right: 1px solid rgba(197, 226, 255, 0.1);
+  background: rgba(7, 12, 20, 0.78);
+  backdrop-filter: blur(18px);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandMark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(95, 221, 203, 0.38);
+  background: linear-gradient(145deg, rgba(21, 128, 120, 0.42), rgba(245, 158, 11, 0.18));
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #7ff3e2;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand strong {
+  font-size: 16px;
+}
+
+.brand span {
+  color: #91a2b8;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.navSectionLabel {
+  color: #6f829a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 10px 0;
+}
+
+.navItem {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.navItem.active,
+.navItem:hover {
+  background: rgba(125, 243, 226, 0.12);
+  color: #e9fffb;
+}
+
+.sidebarPanel {
+  margin-top: auto;
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  background: rgba(13, 23, 34, 0.72);
+}
+
+.panelLabel,
+.sidebarPanel small {
+  color: #91a2b8;
+  font-size: 13px;
+}
+
+.sidebarPanel strong {
+  display: block;
+  font-size: 34px;
+  margin: 8px 0 2px;
+}
+
+.workspace {
+  padding: 28px;
+  max-width: 1480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.buildProgress {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(7, 12, 20, 0.5);
+}
+
+.progressHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 20px;
+  align-items: center;
+}
+
+.progressHero h2 {
+  font-size: 28px;
+  line-height: 1.08;
+  margin-bottom: 10px;
+}
+
+.progressHero p {
+  color: #a9b6c8;
+  line-height: 1.55;
+  max-width: 900px;
+  margin-bottom: 0;
+}
+
+.progressScore {
+  min-height: 128px;
+  border: 1px solid rgba(125, 243, 226, 0.22);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+}
+
+.progressScore strong,
+.progressScore span {
+  display: block;
+}
+
+.progressScore strong {
+  color: #dffef9;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.progressScore span {
+  color: #91a2b8;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.runtimeKernelLayer {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid rgba(125, 243, 226, 0.18);
+  background: rgba(7, 12, 20, 0.62);
+  border-radius: 8px;
+}
+
+.runtimeKernelHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 18px;
+  align-items: center;
+}
+
+.runtimeKernelHero h2 {
+  font-size: 28px;
+  line-height: 1.08;
+  margin-bottom: 10px;
+}
+
+.runtimeKernelHero p {
+  color: #a9b6c8;
+  line-height: 1.55;
+  margin-bottom: 0;
+  max-width: 980px;
+}
+
+.kernelScore {
+  border: 1px solid rgba(125, 243, 226, 0.22);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  min-height: 132px;
+  padding: 14px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.kernelScore span,
+.kernelScore strong,
+.kernelScore small {
+  display: block;
+}
+
+.kernelScore span,
+.kernelScore small,
+.kernelStatsGrid span,
+.kernelStatsGrid small {
+  color: #91a2b8;
+  font-size: 12px;
+}
+
+.kernelScore strong {
+  color: #dffef9;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.kernelStatsGrid,
+.kernelGrid,
+.kernelLayerGrid,
+.controlPlaneGrid,
+.securityRuntimeGrid,
+.securityPolicyGrid,
+.deploymentGrid,
+.deploymentLists,
+.deploymentRuntimeGrid,
+.deploymentRuntimeLists,
+.autonomyRuntimeGrid,
+.autonomyRuntimeLists,
+.governanceRuntimeGrid,
+.governanceRuntimeLists,
+.kernelProofGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.kernelStatsGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kernelStatsGrid > div,
+.kernelLoopStrip > div,
+.kernelLayerGrid > div,
+.controlPlaneGrid > div,
+.securityRuntimeGrid > div,
+.securityPolicyGrid > div,
+.deploymentGrid > div,
+.deploymentLists > div,
+.deploymentRuntimeGrid > div,
+.deploymentRuntimeLists > div,
+.autonomyRuntimeGrid > div,
+.autonomyRuntimeLists > div,
+.governanceRuntimeGrid > div,
+.governanceRuntimeLists > div,
+.kernelList > div,
+.kernelProofGrid > div {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.kernelStatsGrid strong {
+  color: #e2e8f0;
+  display: block;
+  font-size: 24px;
+  line-height: 1.1;
+  margin: 6px 0 3px;
+}
+
+.kernelLoopStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.kernelLoopStrip > div {
+  align-content: start;
+  min-height: 96px;
+}
+
+.kernelLoopStrip span {
+  align-items: center;
+  background: rgba(125, 243, 226, 0.12);
+  border: 1px solid rgba(125, 243, 226, 0.18);
+  border-radius: 999px;
+  color: #dffef9;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 900;
+  height: 22px;
+  justify-content: center;
+  width: 22px;
+}
+
+.kernelLoopStrip strong,
+.kernelLoopStrip small,
+.kernelLayerGrid strong,
+.kernelLayerGrid span,
+.kernelLayerGrid p,
+.kernelLayerGrid small,
+.kernelList strong,
+.kernelList span,
+.kernelList p,
+.kernelProofGrid strong,
+.kernelProofGrid span {
+  display: block;
+}
+
+.kernelLoopStrip strong {
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.25;
+  margin-top: 8px;
+}
+
+.kernelLoopStrip small {
+  color: #91a2b8;
+  font-size: 10px;
+  line-height: 1.2;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.kernelGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kernelPanel {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.42);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.kernelPanel.wide {
+  grid-column: 1 / -1;
+}
+
+.kernelLayerGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kernelLayerGrid > div.active {
+  border-color: rgba(125, 243, 226, 0.18);
+}
+
+.kernelLayerGrid span,
+.kernelLayerGrid small,
+.kernelList span,
+.kernelList p,
+.kernelProofGrid span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.kernelLayerGrid strong,
+.controlPlaneGrid strong,
+.securityStoryLead strong,
+.securityRuntimeGrid strong,
+.securityPolicyGrid strong,
+.deploymentStoryLead strong,
+.deploymentGrid strong,
+.deploymentLists strong,
+.deploymentRuntimeLead strong,
+.deploymentRuntimeGrid strong,
+.deploymentRuntimeLists strong,
+.autonomyRuntimeLead strong,
+.autonomyRuntimeGrid strong,
+.autonomyRuntimeLists strong,
+.governanceRuntimeLead strong,
+.governanceRuntimeGrid strong,
+.governanceRuntimeLists strong,
+.kernelList strong,
+.kernelProofGrid strong {
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1.25;
+  margin: 5px 0;
+}
+
+.kernelLayerGrid p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.controlPlaneGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.controlPlaneGrid > div {
+  min-width: 0;
+}
+
+.controlPlaneGrid span,
+.controlPlaneGrid small,
+.controlPlaneGrid em {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.controlPlaneGrid span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.controlPlaneGrid p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.controlPlaneGrid em {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  margin-top: 9px;
+  padding-top: 9px;
+}
+
+.controlPlaneGrid .active_v1 {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.controlPlaneGrid .partial_v1 {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.12);
+}
+
+.controlPlaneGrid .planned {
+  opacity: 0.86;
+}
+
+.securityStoryLead {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 12px;
+}
+
+.securityStoryLead span,
+.securityRuntimeGrid span,
+.securityRuntimeGrid small,
+.securityPolicyGrid span {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.securityRuntimeGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.securityRuntimeGrid span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.securityRuntimeGrid p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.securityPolicyGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.securityPolicyGrid span {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 8px 0;
+}
+
+.deploymentStoryLead {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 12px;
+}
+
+.deploymentStoryLead span,
+.deploymentGrid span,
+.deploymentGrid small,
+.deploymentLists span {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.deploymentGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.deploymentGrid span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.deploymentGrid p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.deploymentGrid .active_v1 {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.deploymentGrid .planned {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.12);
+}
+
+.deploymentGrid .future_option {
+  opacity: 0.86;
+}
+
+.deploymentLists {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.deploymentLists span {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 8px 0;
+}
+
+.deploymentRuntimeLead {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 12px;
+}
+
+.deploymentRuntimeLead span,
+.deploymentRuntimeGrid span,
+.deploymentRuntimeGrid small,
+.deploymentRuntimeLists span {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.deploymentRuntimeGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.deploymentRuntimeGrid span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.deploymentRuntimeGrid p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.deploymentRuntimeGrid .package_ready,
+.deploymentRuntimeGrid .contract_ready,
+.deploymentRuntimeLists .ready {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.deploymentRuntimeGrid .alpha_only {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.12);
+}
+
+.deploymentRuntimeGrid .planned,
+.deploymentRuntimeLists .planned {
+  opacity: 0.86;
+}
+
+.deploymentRuntimeLists {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.deploymentRuntimeLists span {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 8px 0;
+}
+
+.autonomyRuntimeLead {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 12px;
+}
+
+.autonomyRuntimeLead span,
+.autonomyRuntimeGrid span,
+.autonomyRuntimeGrid small,
+.autonomyRuntimeLists span {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.autonomyRuntimeGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.autonomyRuntimeGrid span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.autonomyRuntimeGrid p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.autonomyRuntimeLists {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.autonomyRuntimeLists span {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 8px 0;
+}
+
+.governanceRuntimeLead {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 12px;
+}
+
+.governanceRuntimeLead span,
+.governanceRuntimeGrid span,
+.governanceRuntimeGrid small,
+.governanceRuntimeLists span {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.governanceRuntimeGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.governanceRuntimeGrid span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.governanceRuntimeGrid p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.governanceRuntimeLists {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.governanceRuntimeLists span {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 8px 0;
+}
+
+.kernelList {
+  display: grid;
+  gap: 10px;
+}
+
+.kernelList .ready,
+.kernelList .active,
+.kernelList .available,
+.kernelProofGrid .passed {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.kernelList .blocked,
+.kernelList .locked {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.kernelList .needs_key,
+.kernelList .not_run {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.12);
+}
+
+.kernelProofGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kernelProofGrid span {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 8px 0;
+}
+
+.progressBar {
+  height: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.86);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressBar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7ff3e2, #facc15);
+  border-radius: inherit;
+}
+
+.progressStats {
+  display: grid;
+  grid-template-columns: 0.7fr 0.7fr 0.7fr 1.6fr;
+  gap: 10px;
+}
+
+.progressStats div {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.58);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.progressStats span,
+.progressStats strong {
+  display: block;
+}
+
+.progressStats span {
+  color: #91a2b8;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.progressStats strong {
+  color: #e2e8f0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.milestoneGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.milestone {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.58);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.milestone.done {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.milestone.current {
+  border-color: rgba(250, 204, 21, 0.28);
+  background: rgba(113, 63, 18, 0.18);
+}
+
+.milestoneHeader {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.milestoneHeader span {
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  color: #7ff3e2;
+  display: grid;
+  place-items: center;
+}
+
+.milestone.current .milestoneHeader span {
+  color: #fde68a;
+}
+
+.milestone.next .milestoneHeader span {
+  color: #91a2b8;
+}
+
+.milestoneHeader strong {
+  color: #e2e8f0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.milestone p {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.scopeGuardrail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.scopeGuardrail div {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.46);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 5px;
+}
+
+.scopeGuardrail strong {
+  color: #dffef9;
+  font-size: 13px;
+}
+
+.scopeGuardrail span {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.validationGrid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.72fr) minmax(420px, 1.28fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.aiProviderStatus,
+.testCenter {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(10, 18, 29, 0.76);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.cardHeader.compact small {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.compactButton {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.providerState {
+  border: 1px solid rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.16);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 5px;
+}
+
+.providerState.connected {
+  border-color: rgba(134, 239, 172, 0.2);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.providerState span,
+.providerState p {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.providerState strong {
+  color: #fde68a;
+  font-size: 18px;
+}
+
+.providerState.connected strong {
+  color: #bbf7d0;
+}
+
+.providerState p {
+  margin: 0;
+}
+
+.providerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.providerMeta span {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.providerSteps {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.providerSteps span {
+  border-left: 2px solid rgba(250, 204, 21, 0.32);
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.4;
+  padding-left: 8px;
+}
+
+.providerReady {
+  border: 1px solid rgba(134, 239, 172, 0.16);
+  background: rgba(22, 101, 52, 0.1);
+  border-radius: 8px;
+  color: #bbf7d0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  margin-top: 12px;
+  padding: 10px;
+}
+
+.openAiLivePath {
+  display: grid;
+  gap: 12px;
+}
+
+.liveChecklist {
+  display: grid;
+  gap: 8px;
+}
+
+.liveCheck {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+}
+
+.liveCheck.ready,
+.liveCheck.passed {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.liveCheck.ready_to_run {
+  border-color: rgba(125, 243, 226, 0.22);
+}
+
+.liveCheck.blocked,
+.liveCheck.needs_key {
+  border-color: rgba(250, 204, 21, 0.2);
+}
+
+.liveCheck strong,
+.liveCheck span,
+.liveCheck p {
+  display: block;
+}
+
+.liveCheck strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.liveCheck span {
+  color: #91a2b8;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.liveCheck p {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.liveRunProof {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.58);
+  border-radius: 8px;
+  display: grid;
+  gap: 5px;
+  padding: 11px;
+}
+
+.liveRunProof.passed {
+  border-color: rgba(134, 239, 172, 0.2);
+  background: rgba(22, 101, 52, 0.1);
+}
+
+.liveRunProof.needs_key,
+.liveRunProof.requires_confirmation {
+  border-color: rgba(250, 204, 21, 0.22);
+  background: rgba(113, 63, 18, 0.14);
+}
+
+.liveRunProof.failed {
+  border-color: rgba(252, 165, 165, 0.22);
+  background: rgba(127, 29, 29, 0.14);
+}
+
+.liveRunProof span {
+  color: #91a2b8;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.liveRunProof strong {
+  color: #dffef9;
+  font-size: 14px;
+}
+
+.liveRunProof p {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.testSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.testSummary div {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.58);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.testSummary span,
+.testSummary strong {
+  display: block;
+}
+
+.testSummary span {
+  color: #91a2b8;
+  font-size: 11px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.testSummary strong {
+  color: #e2e8f0;
+  font-size: 18px;
+}
+
+.testRecommendation {
+  color: #a9b6c8;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+}
+
+.testList {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.testItem {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 11px;
+}
+
+.testItem.passed {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.testItem.local_fallback,
+.testItem.needs_key {
+  border-color: rgba(250, 204, 21, 0.2);
+}
+
+.testItem.failed {
+  border-color: rgba(252, 165, 165, 0.22);
+}
+
+.testItemHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.testItemHeader strong,
+.testItemHeader span {
+  display: block;
+}
+
+.testItemHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.testItemHeader span,
+.testActions span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.testItemHeader small {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.testItem.passed .testItemHeader small {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.testItem.local_fallback .testItemHeader small,
+.testItem.needs_key .testItemHeader small {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.28);
+}
+
+.testItem.failed .testItemHeader small {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.28);
+}
+
+.testItem p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.testActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.testActions button {
+  min-height: 32px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.86);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.roadmapLayer {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(7, 12, 20, 0.5);
+}
+
+.roadmapHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 18px;
+  align-items: center;
+}
+
+.roadmapHero h2 {
+  font-size: 26px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.roadmapHero p {
+  color: #a9b6c8;
+  line-height: 1.55;
+  margin-bottom: 0;
+  max-width: 980px;
+}
+
+.phaseScore {
+  border: 1px solid rgba(250, 204, 21, 0.24);
+  background: rgba(113, 63, 18, 0.14);
+  border-radius: 8px;
+  min-height: 130px;
+  padding: 14px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.phaseScore span,
+.phaseScore strong,
+.phaseScore small {
+  display: block;
+}
+
+.portfolioPackLayer {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(7, 12, 20, 0.58);
+  border-radius: 8px;
+}
+
+.portfolioHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 18px;
+  align-items: center;
+}
+
+.portfolioHero h2 {
+  font-size: 26px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.portfolioHero p {
+  color: #a9b6c8;
+  line-height: 1.55;
+  margin-bottom: 0;
+  max-width: 980px;
+}
+
+.portfolioScore {
+  border: 1px solid rgba(125, 243, 226, 0.22);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  min-height: 130px;
+  padding: 14px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.portfolioScore span,
+.portfolioScore strong,
+.portfolioScore small {
+  display: block;
+}
+
+.portfolioScore span,
+.portfolioScore small,
+.portfolioStats span,
+.portfolioStats small {
+  color: #91a2b8;
+  font-size: 12px;
+}
+
+.portfolioScore strong {
+  color: #dffef9;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.portfolioStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.portfolioStats div,
+.portfolioPanel,
+.portfolioItem,
+.narrativeItem,
+.scriptStep,
+.boundaryItem,
+.portfolioRoute {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+}
+
+.portfolioStats div {
+  padding: 12px;
+}
+
+.portfolioStats strong {
+  color: #e2e8f0;
+  display: block;
+  font-size: 26px;
+  line-height: 1.05;
+  margin: 6px 0 4px;
+}
+
+.portfolioGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.portfolioPanel {
+  padding: 18px;
+}
+
+.portfolioPanel.wide {
+  grid-column: span 2;
+}
+
+.portfolioList,
+.narrativeGrid,
+.demoScriptGrid,
+.routeGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.narrativeGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.portfolioItem,
+.narrativeItem,
+.boundaryItem,
+.portfolioRoute {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+}
+
+.portfolioItem strong,
+.narrativeItem strong,
+.scriptStep strong,
+.boundaryItem strong,
+.portfolioRoute strong {
+  color: #e2e8f0;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.portfolioItem span,
+.portfolioItem small,
+.narrativeItem span,
+.scriptStep p,
+.scriptStep small,
+.boundaryItem span,
+.boundaryItem p,
+.portfolioRoute span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.portfolioItem small,
+.scriptStep small {
+  color: #dffef9;
+}
+
+.demoScriptGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.scriptStep {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px;
+}
+
+.scriptStep > span {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(125, 243, 226, 0.12);
+  color: #dffef9;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.boundaryItem.optional {
+  border-color: rgba(125, 243, 226, 0.18);
+}
+
+.boundaryItem.blocked {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.12);
+}
+
+.boundaryItem.user_controlled {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.12);
+}
+
+.portfolioRoute {
+  color: inherit;
+  text-decoration: none;
+}
+
+.phaseScore span,
+.phaseScore small {
+  color: #91a2b8;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.phaseScore strong {
+  color: #fde68a;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.phaseTrack {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.phaseCard {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.56);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.phaseCard.complete {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.phaseCard.active {
+  border-color: rgba(250, 204, 21, 0.28);
+  background: rgba(113, 63, 18, 0.15);
+}
+
+.phaseCardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.phaseCardHeader strong,
+.phaseCardHeader span,
+.phaseCardHeader small {
+  display: block;
+}
+
+.phaseCardHeader strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.phaseCardHeader span,
+.phaseCardHeader small {
+  color: #91a2b8;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.phaseCardHeader small {
+  color: #dffef9;
+}
+
+.phaseMiniBar {
+  height: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.86);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.phaseMiniBar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7ff3e2, #facc15);
+  border-radius: inherit;
+}
+
+.phaseCard p {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.phaseDetailGrid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(420px, 1.15fr);
+  gap: 16px;
+}
+
+.phaseDetail {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(10, 18, 29, 0.72);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.phaseDone,
+.phaseActive {
+  border: 1px solid rgba(134, 239, 172, 0.24);
+  border-radius: 999px;
+  color: #bbf7d0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 9px;
+}
+
+.phaseActive {
+  border-color: rgba(250, 204, 21, 0.28);
+  color: #fde68a;
+}
+
+.phaseMilestone {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+}
+
+.phaseMilestone svg {
+  color: #91a2b8;
+  margin-top: 2px;
+}
+
+.phaseMilestone.done svg {
+  color: #bbf7d0;
+}
+
+.phaseMilestone.current svg {
+  color: #fde68a;
+}
+
+.phaseMilestone strong,
+.phaseMilestone span {
+  display: block;
+}
+
+.phaseMilestone strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.phaseMilestone span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+
+.alphaDemoGrid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(460px, 1.18fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.guidedDemo,
+.scenarioLibrary {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(10, 18, 29, 0.76);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.demoPromise {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.demoPromise strong {
+  color: #dffef9;
+  font-size: 16px;
+}
+
+.demoPromise p {
+  color: #a9b6c8;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.demoMeta,
+.scenarioSignals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demoMeta span,
+.scenarioSignals span,
+.scenarioCount {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.scenarioCount {
+  align-self: flex-start;
+}
+
+.guideSteps {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.guideStep {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.guideStep > span {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  color: #91a2b8;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.guideStep.done {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.guideStep.done > span {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.28);
+}
+
+.guideStep.current {
+  border-color: rgba(250, 204, 21, 0.24);
+  background: rgba(113, 63, 18, 0.14);
+}
+
+.guideStep.current > span {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.3);
+}
+
+.guideStep strong,
+.guideStep p,
+.guideStep small {
+  display: block;
+}
+
+.guideStep strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.guideStep p,
+.guideStep small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 4px 0 0;
+}
+
+.guideStep small {
+  color: #7ff3e2;
+}
+
+.scenarioGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.scenarioCard {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 9px;
+  text-align: left;
+}
+
+.scenarioCard.selected {
+  border-color: rgba(125, 243, 226, 0.34);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.scenarioCard.works_now {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.scenarioCard.local_fallback,
+.scenarioCard.needs_openai {
+  border-color: rgba(250, 204, 21, 0.18);
+}
+
+.scenarioCard.needs_connector {
+  border-color: rgba(203, 213, 225, 0.14);
+}
+
+.scenarioHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.scenarioHeader strong,
+.scenarioHeader span {
+  display: block;
+}
+
+.scenarioHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.scenarioHeader span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.scenarioHeader small {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.scenarioCard.works_now .scenarioHeader small {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.scenarioCard.local_fallback .scenarioHeader small,
+.scenarioCard.needs_openai .scenarioHeader small {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.28);
+}
+
+.scenarioCard p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.scenarioActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.scenarioActions button {
+  min-height: 34px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.86);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 0 10px;
+}
+
+.buildConsoleNote {
+  border: 1px solid rgba(125, 243, 226, 0.18);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px;
+}
+
+.buildConsoleNote div,
+.buildConsoleNote strong,
+.buildConsoleNote span {
+  display: block;
+}
+
+.buildConsoleNote strong {
+  color: #dffef9;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.buildConsoleNote span {
+  color: #a9b6c8;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.eyebrow,
+.sectionKicker {
+  color: #7ff3e2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(34px, 6vw, 78px);
+  line-height: 0.94;
+  max-width: 920px;
+  margin-bottom: 0;
+}
+
+.iconButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(14, 22, 33, 0.86);
+  color: #f8fafc;
+  display: grid;
+  place-items: center;
+}
+
+.builderBand {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(360px, 1.2fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(12, 75, 70, 0.36));
+  border-radius: 8px;
+}
+
+.builderCopy {
+  padding: 8px 0;
+}
+
+.sectionKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.builderCopy h2 {
+  font-size: 32px;
+  line-height: 1.05;
+  margin-bottom: 14px;
+}
+
+.builderCopy p,
+.goal,
+.output p,
+.event p {
+  color: #a9b6c8;
+  line-height: 1.6;
+}
+
+.promptBox {
+  display: grid;
+  gap: 14px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(4, 10, 18, 0.72);
+  color: #f8fafc;
+  padding: 16px;
+  line-height: 1.5;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: rgba(125, 243, 226, 0.62);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.12);
+}
+
+.promptActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.builderMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.builderMeta p,
+.errorText {
+  margin: 0;
+  color: #a9b6c8;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sourceBadge {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sourceBadge.openai {
+  color: #dcfce7;
+  background: rgba(22, 163, 74, 0.2);
+  border: 1px solid rgba(134, 239, 172, 0.28);
+}
+
+.sourceBadge.local {
+  color: #fde68a;
+  background: rgba(113, 63, 18, 0.38);
+  border: 1px solid rgba(250, 204, 21, 0.24);
+}
+
+.errorText {
+  color: #fca5a5;
+}
+
+.primaryButton,
+.secondaryButton,
+.examples button {
+  min-height: 42px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.primaryButton {
+  background: #7ff3e2;
+  color: #05211e;
+  font-weight: 800;
+}
+
+.secondaryButton,
+.examples button {
+  background: rgba(15, 23, 42, 0.86);
+  color: #e2e8f0;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 24px;
+}
+
+.examples button {
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 62px;
+  line-height: 1.35;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+  gap: 24px;
+}
+
+.commandHeroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.commandPulse {
+  display: grid;
+  gap: 16px;
+}
+
+.commandStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.commandStat {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.58);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.commandStat span,
+.commandStat small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.commandStat strong {
+  color: #e9fffb;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.surfaceShortcutGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.surfaceShortcut {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.66);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.surfaceShortcut:hover {
+  border-color: rgba(125, 243, 226, 0.3);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.surfaceShortcut strong,
+.surfaceShortcut span {
+  display: block;
+}
+
+.surfaceShortcut strong {
+  font-size: 14px;
+}
+
+.surfaceShortcut span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.commandProof {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.commandProof strong {
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.commandProof span {
+  color: #91a2b8;
+  font-size: 12px;
+}
+
+.commandProof p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.starterScenarioList {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.surfaceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.surfacePanel {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(10, 18, 29, 0.76);
+  border-radius: 8px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.surfacePanel.wide {
+  grid-column: span 2;
+}
+
+.agentList {
+  display: grid;
+  gap: 10px;
+}
+
+.agentRow {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.66);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  text-align: left;
+}
+
+.agentRow.selected {
+  border-color: rgba(125, 243, 226, 0.34);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.agentRow strong,
+.agentRow span,
+.agentRow small {
+  display: block;
+}
+
+.agentRow strong {
+  font-size: 14px;
+}
+
+.agentRow span,
+.agentRow small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.agentRow small {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.compactTools {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0 14px;
+}
+
+.surfaceOutput {
+  color: #a9b6c8;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.connectorVisionGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.readinessBoardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.connectorCatalogGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.connectorVisionCard {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.58);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.connectorVisionCard strong,
+.connectorVisionCard span {
+  display: block;
+}
+
+.connectorVisionCard strong {
+  color: #dffef9;
+  font-size: 14px;
+}
+
+.connectorVisionCard span,
+.connectorVisionCard p {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.sandboxHero,
+.sandboxColumns,
+.sandboxPreviewGrid {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sandboxHero {
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.35fr);
+}
+
+.sandboxHero > div,
+.sandboxPanel,
+.sandboxPreviewGrid > div {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.sandboxHero strong,
+.sandboxHero span,
+.sandboxHero small,
+.sandboxHero p,
+.sandboxPanel strong,
+.sandboxPanel span,
+.sandboxPanel p,
+.sandboxPreviewGrid strong,
+.sandboxPreviewGrid span {
+  display: block;
+}
+
+.sandboxHero span,
+.sandboxHero small,
+.sandboxPanel span,
+.sandboxPanel p,
+.sandboxPreviewGrid span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sandboxHero strong {
+  color: #dffef9;
+  font-size: 22px;
+  line-height: 1.1;
+  margin: 6px 0;
+}
+
+.sandboxHero p,
+.sandboxPanel p {
+  margin: 6px 0 0;
+}
+
+.sandboxColumns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sandboxPanel strong,
+.sandboxPreviewGrid strong {
+  color: #e2e8f0;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.sandboxPanel.warning {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.12);
+}
+
+.sandboxPreviewGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sandboxPreviewGrid span {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 7px 0;
+}
+
+.sandboxPreviewGrid span.ready {
+  color: #bbf7d0;
+}
+
+.sandboxPreviewGrid span.blocked {
+  color: #fca5a5;
+}
+
+.oauthBoundaryGrid,
+.oauthEnvList,
+.oauthStageGrid {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.oauthBoundaryGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.oauthEnvList {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.oauthStageGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.oauthEnvList > div,
+.oauthStageGrid > div {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.oauthEnvList strong,
+.oauthStageGrid strong {
+  color: #e2e8f0;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.oauthEnvList span,
+.oauthEnvList small,
+.oauthStageGrid span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.oauthEnvList .ready,
+.oauthStageGrid .ready {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.oauthEnvList .blocked,
+.oauthStageGrid .blocked {
+  border-color: rgba(250, 204, 21, 0.18);
+  background: rgba(113, 63, 18, 0.12);
+}
+
+.oauthStageGrid .future {
+  opacity: 0.86;
+}
+
+.permissionLevel {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  color: #d8e4f5;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 11px 0;
+}
+
+.blueprint,
+.permissions,
+.timeline,
+.output,
+.artifacts,
+.savedAgents,
+.inboxPanel,
+.refineAgent,
+.memoryPanel,
+.versionPanel,
+.runHistory,
+.approvalQueue,
+.toolRuntime,
+.actionQueue,
+.connectorRegistry,
+.connectorSdk,
+.accountConnections,
+.nightBuildMode,
+.capabilityPlan,
+.executionPlan {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(10, 18, 29, 0.76);
+  border-radius: 8px;
+}
+
+.blueprint {
+  padding: 24px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.cardHeader.compact {
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.cardHeader h2 {
+  margin-bottom: 0;
+  font-size: 26px;
+}
+
+.cardHeader.compact h2 {
+  font-size: 18px;
+}
+
+.statusPill {
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  color: #fde68a;
+  background: rgba(113, 63, 18, 0.38);
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.statusPill.active {
+  border-color: rgba(134, 239, 172, 0.3);
+  color: #bbf7d0;
+  background: rgba(22, 101, 52, 0.36);
+}
+
+.statusPill.paused {
+  border-color: rgba(203, 213, 225, 0.24);
+  color: #cbd5e1;
+  background: rgba(51, 65, 85, 0.42);
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid rgba(125, 243, 226, 0.18);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  color: #dffef9;
+  margin-bottom: 18px;
+}
+
+.lifecycleActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: -4px 0 22px;
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.toolChip {
+  min-height: 44px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: #d8e4f5;
+}
+
+.steps h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.step span {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(125, 243, 226, 0.12);
+  color: #7ff3e2;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.step p {
+  margin-bottom: 0;
+  color: #d8e4f5;
+  line-height: 1.5;
+}
+
+.rightRail {
+  display: grid;
+  gap: 16px;
+}
+
+.permissions,
+.timeline,
+.output,
+.artifacts,
+.savedAgents,
+.inboxPanel,
+.refineAgent,
+.memoryPanel,
+.versionPanel,
+.runHistory,
+.approvalQueue,
+.toolRuntime,
+.actionQueue,
+.connectorRegistry,
+.connectorSdk,
+.accountConnections,
+.nightBuildMode,
+.capabilityPlan,
+.executionPlan {
+  padding: 18px;
+}
+
+.emptyState {
+  margin: 0;
+  color: #91a2b8;
+  line-height: 1.5;
+}
+
+.savedAgent {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.66);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  margin-top: 10px;
+}
+
+.savedAgent strong {
+  font-size: 14px;
+}
+
+.savedAgent span {
+  color: #91a2b8;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.inboxItem {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.66);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 7px;
+  text-align: left;
+  margin-top: 10px;
+}
+
+.inboxItem.unread {
+  border-color: rgba(125, 243, 226, 0.3);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.inboxItem.action_required strong {
+  color: #fde68a;
+}
+
+.inboxItem.ready strong,
+.inboxItem.done strong {
+  color: #bbf7d0;
+}
+
+.inboxItem.blocked strong {
+  color: #fca5a5;
+}
+
+.inboxItem strong,
+.inboxItem span {
+  display: block;
+}
+
+.inboxItem strong {
+  font-size: 14px;
+}
+
+.inboxItem span,
+.inboxItem small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.inboxItem p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.refineInput {
+  min-height: 104px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.memoryItem,
+.versionItem {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 10px 0;
+  color: #d8e4f5;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.versionItem {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.versionItem strong {
+  color: #7ff3e2;
+}
+
+.versionItem span {
+  color: #a9b6c8;
+}
+
+.runHistoryItem {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.66);
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  margin-top: 10px;
+}
+
+.runHistoryItem strong {
+  font-size: 14px;
+}
+
+.runHistoryItem span {
+  color: #91a2b8;
+  font-size: 12px;
+}
+
+.approvalItem {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 12px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.approvalItem strong,
+.approvalItem span {
+  display: block;
+}
+
+.approvalItem strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.approvalItem span {
+  color: #91a2b8;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.approvalItem p {
+  color: #a9b6c8;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 8px 0 0;
+}
+
+.approvalItem.approved strong {
+  color: #bbf7d0;
+}
+
+.approvalItem.rejected strong {
+  color: #fca5a5;
+}
+
+.approvalActions {
+  display: flex;
+  gap: 8px;
+}
+
+.approvalActions button {
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.86);
+  color: #e2e8f0;
+  padding: 0 11px;
+  font-size: 13px;
+}
+
+.permission {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  color: #d8e4f5;
+  padding: 10px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.permission svg {
+  color: #7ff3e2;
+}
+
+.runtimeSummary {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  padding: 11px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.runtimeSummary span,
+.runtimeSummary small,
+.runtimeTool span,
+.runtimeTool small,
+.toolCallHeader span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.runtimeSummary strong {
+  color: #dffef9;
+  font-size: 14px;
+}
+
+.graphMeta {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.currentNode {
+  border: 1px solid rgba(250, 204, 21, 0.2);
+  background: rgba(113, 63, 18, 0.18);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.currentNode span,
+.currentNode p,
+.dependencyLine {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.currentNode strong {
+  color: #fde68a;
+  font-size: 14px;
+}
+
+.currentNode p {
+  margin: 0;
+}
+
+.phasePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.phasePills span {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.66);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.runtimeTool {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 12px 0;
+}
+
+.runtimeMeta,
+.toolCallHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.runtimeMeta strong,
+.runtimeMeta span {
+  display: block;
+}
+
+.runtimeMeta strong,
+.toolCallHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.runtimeRisk {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.runtimeRisk.low {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.runtimeRisk.medium {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.26);
+}
+
+.runtimeRisk.high {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.26);
+}
+
+.runtimeTool p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 8px 0;
+}
+
+.connectorItem,
+.capabilityNeed {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.connectorHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.connectorHeader strong,
+.connectorHeader span {
+  display: block;
+}
+
+.connectorHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.connectorHeader span,
+.connectorHeader small,
+.connectorMeta span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.connectorHeader small {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.connectorItem.available .connectorHeader small,
+.capabilityNeed.available .connectorHeader small {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.connectorItem.locked .connectorHeader small,
+.capabilityNeed.locked .connectorHeader small {
+  color: #cbd5e1;
+  border-color: rgba(203, 213, 225, 0.18);
+}
+
+.connectorItem p,
+.capabilityNeed p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.planNode {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.planNode.current {
+  border: 1px solid rgba(250, 204, 21, 0.2);
+  background: rgba(250, 204, 21, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.planNodeHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.planNodeHeader strong,
+.planNodeHeader span {
+  display: block;
+}
+
+.planNodeHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.planNodeHeader span,
+.planNodeHeader small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.planNodeHeader small {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.planNode.completed .planNodeHeader small {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.planNode.ready .planNodeHeader small {
+  color: #7ff3e2;
+  border-color: rgba(125, 243, 226, 0.24);
+}
+
+.planNode.waiting .planNodeHeader small {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.26);
+}
+
+.planNode.locked .planNodeHeader small {
+  color: #cbd5e1;
+  border-color: rgba(203, 213, 225, 0.18);
+}
+
+.planNode.blocked .planNodeHeader small {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.26);
+}
+
+.planNode p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.connectorMeta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.connectorMeta span {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+.sdkLifecycle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sdkLifecycle span {
+  border: 1px solid rgba(125, 243, 226, 0.14);
+  background: rgba(20, 184, 166, 0.06);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.sdkConnector {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sdkConnectorHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.sdkConnectorHeader strong,
+.sdkConnectorHeader span {
+  display: block;
+}
+
+.sdkConnectorHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.sdkConnectorHeader span,
+.sdkConnectorHeader small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.sdkConnectorHeader small {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sdkConnector.ready .sdkConnectorHeader small {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.sdkConnector.ready_with_planned_work .sdkConnectorHeader small {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.26);
+}
+
+.sdkConnector.invalid .sdkConnectorHeader small {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.26);
+}
+
+.sdkConnector p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.sdkIssues {
+  display: grid;
+  gap: 5px;
+}
+
+.sdkIssues span,
+.sdkPass {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.sdkPass {
+  color: #bbf7d0;
+}
+
+.actionContractList {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding-top: 12px;
+}
+
+.actionContractList h3 {
+  color: #d8e4f5;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.actionContract {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.actionContract.implemented {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.actionContract.planned {
+  border-color: rgba(250, 204, 21, 0.18);
+}
+
+.actionContract strong,
+.actionContract span {
+  display: block;
+}
+
+.actionContract strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.actionContractRow {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding-top: 8px;
+}
+
+.actionContractRow:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.actionContract span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.accountSafety {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.accountSafety span {
+  border: 1px solid rgba(250, 204, 21, 0.16);
+  background: rgba(113, 63, 18, 0.12);
+  border-radius: 999px;
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.accountProvider {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.accountProviderHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.accountProviderHeader strong,
+.accountProviderHeader span {
+  display: block;
+}
+
+.accountProviderHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.accountProviderHeader span,
+.accountProviderHeader small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.accountProviderHeader small {
+  border: 1px solid rgba(203, 213, 225, 0.18);
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-weight: 800;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.accountProvider.connected .accountProviderHeader small {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.accountProvider p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.accountMeta,
+.accountScopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.accountMeta span,
+.accountScopes code {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 999px;
+  color: #91a2b8;
+  font-size: 11px;
+  padding: 3px 8px;
+}
+
+.accountScopes code {
+  color: #7ff3e2;
+  overflow-wrap: anywhere;
+}
+
+.nightCadence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.nightCadence span {
+  border: 1px solid rgba(125, 243, 226, 0.14);
+  background: rgba(20, 184, 166, 0.06);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.nightModeList {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nightModeItem {
+  border: 1px solid rgba(134, 239, 172, 0.14);
+  background: rgba(22, 101, 52, 0.08);
+  border-radius: 8px;
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.nightModeItem div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.nightModeItem strong,
+.nightModeItem span {
+  display: block;
+}
+
+.nightModeItem strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.nightModeItem span {
+  color: #bbf7d0;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.nightModeItem p {
+  color: #b7c3d4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.nightModeColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.nightModeColumns h3,
+.completionList h3 {
+  color: #d8e4f5;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.nightRule {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 9px;
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.nightRule.allowed {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.nightRule.blocked {
+  border-color: rgba(252, 165, 165, 0.2);
+}
+
+.nightRule strong,
+.nightRule span,
+.completionList span {
+  display: block;
+}
+
+.nightRule strong {
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.nightRule span,
+.completionList span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.completionList {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  margin-top: 12px;
+  padding-top: 12px;
+  display: grid;
+  gap: 7px;
+}
+
+.completionList span {
+  border-left: 2px solid rgba(125, 243, 226, 0.32);
+  padding-left: 8px;
+}
+
+.policyCheckList,
+.toolCallList {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding-top: 12px;
+}
+
+.policyCheckList h3,
+.toolCallList h3 {
+  color: #d8e4f5;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.policyCheck,
+.toolCall {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  margin-top: 8px;
+}
+
+.policyCheck.allowed {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.policyCheck.needs_approval {
+  border-color: rgba(250, 204, 21, 0.24);
+}
+
+.policyCheck.blocked {
+  border-color: rgba(252, 165, 165, 0.24);
+}
+
+.policyCheck p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.toolCall code {
+  color: #7ff3e2;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.queuedAction {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.queuedActionHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.queuedActionHeader strong,
+.queuedActionHeader span {
+  display: block;
+}
+
+.queuedActionHeader strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.queuedActionHeader span,
+.queuedActionHeader small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.queuedActionHeader small {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.queuedAction.waiting_approval .queuedActionHeader small,
+.queuedAction.ready .queuedActionHeader small {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.26);
+}
+
+.queuedAction.blocked .queuedActionHeader small {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.26);
+}
+
+.queuedAction.completed_demo .queuedActionHeader small {
+  color: #bbf7d0;
+  border-color: rgba(134, 239, 172, 0.26);
+}
+
+.queuedAction p {
+  color: #b7c3d4;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  opacity: 0.45;
+}
+
+.event.complete {
+  opacity: 1;
+}
+
+.eventIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(148, 163, 184, 0.1);
+  color: #94a3b8;
+}
+
+.event.complete .eventIcon {
+  background: rgba(125, 243, 226, 0.14);
+  color: #7ff3e2;
+}
+
+.event strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.event p,
+.output p {
+  margin-bottom: 0;
+}
+
+.artifactItem {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  padding-top: 14px;
+}
+
+.artifactTitle {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.artifactTitle svg {
+  color: #7ff3e2;
+  margin-top: 2px;
+}
+
+.artifactTitle strong,
+.artifactTitle span {
+  display: block;
+}
+
+.artifactTitle strong {
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.artifactTitle span {
+  color: #7ff3e2;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+.artifactItem.blocked .artifactTitle span {
+  color: #fca5a5;
+}
+
+.artifactItem.sent_demo .artifactTitle span,
+.artifactItem.completed_demo .artifactTitle span {
+  color: #bbf7d0;
+}
+
+.artifactFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.artifactFields div {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.artifactFields span,
+.artifactFields strong {
+  display: block;
+}
+
+.artifactFields span {
+  color: #91a2b8;
+  font-size: 11px;
+  margin-bottom: 4px;
+  text-transform: capitalize;
+}
+
+.artifactFields strong {
+  color: #d8e4f5;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.editorPanel,
+.runnerOverview,
+.runnerAreaGrid,
+.runnerHistoryList,
+.runnerFailureList,
+.proofChecklist,
+.readinessGrid,
+.readinessPathGrid,
+.journeyGrid,
+.runnerDeltaBar {
+  margin-top: 14px;
+}
+
+.editorGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.editorField {
+  display: grid;
+  gap: 7px;
+}
+
+.editorField.full {
+  grid-column: 1 / -1;
+}
+
+.editorField span {
+  color: #91a2b8;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.editorField input,
+.editorField textarea {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.62);
+  border-radius: 8px;
+  color: #e2e8f0;
+  padding: 11px 12px;
+  resize: vertical;
+}
+
+.editorField textarea {
+  min-height: 110px;
+}
+
+.editorActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.editorActions span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.readinessGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.surfaceRouteGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.journeyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.readinessPathGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.integrationWorkspacePanel {
+  border: 1px solid rgba(125, 243, 226, 0.16);
+  background: rgba(7, 12, 20, 0.6);
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.integrationFamilyTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.integrationFamilyTab {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 999px;
+  color: #cbd5e1;
+  display: grid;
+  gap: 2px;
+  min-width: 108px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.integrationFamilyTab strong,
+.integrationWorkspaceHero strong,
+.integrationWorkspaceStats strong,
+.integrationFocusGroup strong {
+  color: #e2e8f0;
+}
+
+.integrationFamilyTab span,
+.integrationWorkspaceHero span,
+.integrationWorkspaceStats span,
+.integrationWorkspaceStats small,
+.integrationFocusGroup p {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.integrationFamilyTab.active {
+  border-color: rgba(125, 243, 226, 0.34);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.integrationWorkspaceHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.integrationWorkspaceHero p,
+.integrationFocusGroup p {
+  margin: 6px 0 0;
+}
+
+.integrationWorkspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 12px;
+}
+
+.integrationWorkspaceColumn,
+.integrationFocusGroup {
+  display: grid;
+  gap: 10px;
+}
+
+.integrationWorkspaceStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.integrationWorkspaceStats > div,
+.integrationFocusGroup {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.42);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.readinessCard,
+.readinessBoardCard,
+.connectorCatalogCard,
+.readinessPathCard,
+.readinessPathStep,
+.journeyCard,
+.surfaceRouteCard,
+.accountFamilyCard,
+.runnerStatCard,
+.runnerHistoryItem,
+.runnerFailureItem,
+.proofItem {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.readinessHeader,
+.journeyHeader,
+.runnerHistoryItem,
+.runnerFailureItem {
+  display: grid;
+  gap: 4px;
+}
+
+.readinessBoardCard {
+  display: grid;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.connectorCatalogCard {
+  display: grid;
+  gap: 10px;
+}
+
+.readinessPathCard {
+  display: grid;
+  gap: 10px;
+}
+
+.readinessPathCard.ready {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: linear-gradient(180deg, rgba(22, 101, 52, 0.16), rgba(15, 23, 42, 0.52));
+}
+
+.readinessPathCard.partial {
+  border-color: rgba(250, 204, 21, 0.2);
+  background: linear-gradient(180deg, rgba(120, 53, 15, 0.14), rgba(15, 23, 42, 0.52));
+}
+
+.readinessPathCard.planned {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+.readinessPathSteps {
+  display: grid;
+  gap: 8px;
+}
+
+.readinessPathStep {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.readinessPathStep.ready {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.readinessPathStep.current {
+  border-color: rgba(125, 243, 226, 0.18);
+  background: rgba(8, 145, 178, 0.12);
+}
+
+.readinessPathStep.blocked {
+  border-color: rgba(248, 113, 113, 0.2);
+  background: rgba(127, 29, 29, 0.14);
+}
+
+.readinessPathStep.planned {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+.readinessBoardCard.ready_now {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: linear-gradient(180deg, rgba(22, 101, 52, 0.18), rgba(15, 23, 42, 0.52));
+}
+
+.readinessBoardCard.staged_next {
+  border-color: rgba(125, 243, 226, 0.18);
+  background: linear-gradient(180deg, rgba(8, 145, 178, 0.12), rgba(15, 23, 42, 0.52));
+}
+
+.readinessBoardCard.planned {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+.readinessBoardCard.selected {
+  box-shadow: inset 0 0 0 1px rgba(125, 243, 226, 0.36);
+}
+
+.readinessBoardCard p,
+.readinessBoardCard small,
+.readinessPathCard p,
+.readinessPathStep p {
+  margin: 0;
+}
+
+.readinessBoardCard small {
+  color: #91a2b8;
+  line-height: 1.45;
+}
+
+.readinessHeader {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.journeyHeader {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: flex-start;
+}
+
+.surfaceRouteHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.readinessHeader strong,
+.journeyHeader strong,
+.surfaceRouteHeader strong,
+.runnerStatCard strong,
+.runnerHistoryItem strong,
+.runnerFailureItem strong,
+.proofItem strong {
+  color: #e2e8f0;
+}
+
+.readinessHeader span,
+.journeyHeader span,
+.surfaceRouteHeader span,
+.surfaceRouteHeader small,
+.runnerStatCard span,
+.runnerHistoryItem span,
+.runnerFailureItem span,
+.proofItem span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.readinessCard p,
+.journeyCard p,
+.surfaceRouteCard p,
+.accountFamilyCard p,
+.runnerStatCard small {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 8px 0 0;
+}
+
+.journeyCard {
+  display: grid;
+  gap: 8px;
+}
+
+.surfaceRouteCard {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.surfaceRouteCard.ready {
+  border-color: rgba(134, 239, 172, 0.2);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.surfaceRouteCard.partial {
+  border-color: rgba(125, 243, 226, 0.2);
+  background: rgba(8, 145, 178, 0.12);
+}
+
+.surfaceRouteCard.blocked {
+  border-color: rgba(248, 113, 113, 0.2);
+  background: rgba(127, 29, 29, 0.16);
+}
+
+.journeyCard.ready_now {
+  border-color: rgba(134, 239, 172, 0.22);
+}
+
+.journeyCard.staged_next {
+  border-color: rgba(250, 204, 21, 0.24);
+}
+
+.journeyCard small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.accountFamilyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.accountFamilyCard {
+  display: grid;
+  gap: 10px;
+}
+
+.accountFamilyCard small {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.productSeparationNote {
+  border: 1px solid rgba(125, 243, 226, 0.18);
+  background: rgba(20, 184, 166, 0.08);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+}
+
+.productSeparationNote strong {
+  color: #dffef9;
+  font-size: 13px;
+}
+
+.productSeparationNote span {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.readinessBar {
+  height: 8px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.8);
+  overflow: hidden;
+}
+
+.readinessBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7ff3e2, #facc15);
+}
+
+.runnerOverview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.runnerAreaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.runnerStatCard span {
+  display: block;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.runnerStatCard strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+.runnerAreaCard {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.runnerAreaCard span,
+.runnerAreaCard small {
+  color: #91a2b8;
+  display: block;
+}
+
+.runnerAreaCard strong {
+  display: block;
+  color: #e2e8f0;
+  font-size: 24px;
+  line-height: 1.05;
+  margin: 8px 0 4px;
+}
+
+.runnerAreaCard.warning {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.runnerAreaCard.success {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.runnerAreaCard.selected,
+.runnerHistoryItem.selected {
+  border-color: rgba(125, 243, 226, 0.36);
+  box-shadow: inset 0 0 0 1px rgba(125, 243, 226, 0.16);
+}
+
+.runnerStatCard.warning {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.runnerStatCard.success,
+.runnerFailureItem.success,
+.proofItem.passed {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.runnerFailureItem.warning {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.runnerHistoryList,
+.runnerFailureList,
+.proofChecklist {
+  display: grid;
+  gap: 10px;
+}
+
+.runnerHistoryList.selectable {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.runnerHistoryItem {
+  width: 100%;
+  text-align: left;
+}
+
+.runnerDeltaBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.runnerDeltaBar span {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.runnerTrendBar {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.runnerTrendBar span,
+.runnerTrendBar small {
+  color: #91a2b8;
+  font-size: 12px;
+}
+
+.runnerTrendBar strong {
+  color: #e2e8f0;
+  font-size: 16px;
+}
+
+.runnerFilterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.filterPill {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 10px;
+  text-transform: uppercase;
+}
+
+.filterPill.active {
+  border-color: rgba(125, 243, 226, 0.28);
+  background: rgba(20, 184, 166, 0.14);
+  color: #e9fffb;
+}
+
+.runnerFocusList,
+.connectorBlockers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.runnerFocusList span,
+.connectorBlockers span {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 999px;
+  color: #b7c3d4;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+}
+
+.connectorBlockers.compact {
+  margin-top: 10px;
+}
+
+.timelineOverviewGrid,
+.permissionsSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.timelineOverviewCard,
+.approvalLane,
+.policyDecision,
+.toolCallItem,
+.timelineEventItem,
+.permissionDecisionColumn {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.56);
+  border-radius: 8px;
+}
+
+.timelineOverviewCard {
+  padding: 12px;
+}
+
+.timelineOverviewCard span,
+.timelineOverviewCard small {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+}
+
+.timelineOverviewCard strong {
+  color: #e2e8f0;
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+  margin: 8px 0 6px;
+}
+
+.timelineEventList,
+.policyDecisionList,
+.toolCallList {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.timelineEventItem {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.timelineEventIcon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(125, 243, 226, 0.18);
+  border-radius: 8px;
+  background: rgba(20, 184, 166, 0.08);
+  color: #dffef9;
+  display: grid;
+  place-items: center;
+}
+
+.timelineEventItem strong,
+.timelineEventItem span {
+  display: block;
+}
+
+.timelineEventItem strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.timelineEventItem span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+.policyDecision,
+.toolCallItem,
+.approvalLane {
+  padding: 12px;
+}
+
+.policyDecision.allowed {
+  border-color: rgba(134, 239, 172, 0.18);
+}
+
+.policyDecision.needs_approval {
+  border-color: rgba(250, 204, 21, 0.22);
+  background: rgba(113, 63, 18, 0.14);
+}
+
+.policyDecision.blocked {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.14);
+}
+
+.policyDecisionHeader,
+.toolCallHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.policyDecisionHeader strong,
+.policyDecisionHeader span,
+.policyDecisionHeader small,
+.toolCallHeader strong,
+.toolCallHeader small,
+.toolCallItem span,
+.approvalLane strong,
+.approvalLane span {
+  display: block;
+}
+
+.policyDecisionHeader strong,
+.toolCallHeader strong,
+.approvalLane strong {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.policyDecisionHeader span,
+.policyDecisionHeader small,
+.toolCallHeader small,
+.toolCallItem span,
+.approvalLane span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.policyDecision p {
+  color: #a9b6c8;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 8px 0 0;
+}
+
+.toolCallItem span {
+  margin-top: 8px;
+}
+
+.approvalLaneGrid,
+.permissionsDecisionGrid {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.approvalLaneGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.permissionsDecisionGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.permissionDecisionColumn {
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.permissionDecisionColumn > strong {
+  color: #dffef9;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proofBadge {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 10px;
+}
+
+.proofBadge strong {
+  color: #e2e8f0;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.proofBadge span {
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.proofBadge.ready {
+  border-color: rgba(134, 239, 172, 0.18);
+  background: rgba(22, 101, 52, 0.12);
+}
+
+.proofBadge.blocked {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.proofBadge.partial {
+  border-color: rgba(250, 204, 21, 0.22);
+  background: rgba(113, 63, 18, 0.16);
+}
+
+.proofBadge.not_run {
+  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(30, 41, 59, 0.36);
+}
+
+.workspaceContractPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.workspaceContractGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: 12px;
+}
+
+.workspaceSummary {
+  min-height: 100%;
+}
+
+.workspaceBoundaryCard {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.workspaceBoundaryCard strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.workspaceBoundaryCard p,
+.workspaceBoundaryCard small {
+  color: #91a2b8;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.workspaceBoundaryCard small {
+  font-size: 12px;
+}
+
+.workspaceContractActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inboxSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.inboxSummaryCard {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.inboxSummaryCard.warning {
+  border-color: rgba(250, 204, 21, 0.24);
+  background: rgba(113, 63, 18, 0.16);
+}
+
+.inboxSummaryCard.muted {
+  opacity: 0.88;
+}
+
+.inboxSummaryCard span,
+.inboxSummaryCard small {
+  color: #91a2b8;
+  display: block;
+  font-size: 12px;
+}
+
+.inboxSummaryCard strong {
+  color: #e2e8f0;
+  display: block;
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 8px 0 4px;
+}
+
+.inboxList {
+  display: grid;
+  gap: 10px;
+}
+
+.inboxItemTop,
+.inboxItemMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.inboxItemMeta {
+  margin-top: 10px;
+}
+
+.inboxItemTop small,
+.inboxItemMeta span {
+  color: #91a2b8;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.runnerFailureItem,
+.proofItem.failed {
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.proofItem {
+  display: grid;
+  gap: 6px;
+}
+
+.runId {
+  display: inline-block;
+  margin-top: 12px;
+  color: #7ff3e2;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.resumeButton {
+  margin-top: 12px;
+}
+
+@media (max-width: 1120px) {
+  .app {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: 16px 12px;
+  }
+
+  .brand div:last-child,
+  .navItem span,
+  .sidebarPanel {
+    display: none;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .builderBand,
+  .commandHeroGrid,
+  .grid,
+  .surfaceGrid,
+  .validationGrid,
+  .alphaDemoGrid,
+  .roadmapHero,
+  .phaseDetailGrid,
+  .portfolioHero,
+  .portfolioGrid,
+  .narrativeGrid,
+  .demoScriptGrid,
+  .runtimeKernelHero,
+  .kernelGrid,
+  .kernelLayerGrid,
+  .controlPlaneGrid,
+  .securityRuntimeGrid,
+  .securityPolicyGrid,
+  .deploymentGrid,
+  .deploymentLists,
+  .deploymentRuntimeGrid,
+  .deploymentRuntimeLists,
+  .autonomyRuntimeGrid,
+  .autonomyRuntimeLists,
+  .governanceRuntimeGrid,
+  .governanceRuntimeLists,
+  .kernelProofGrid,
+  .sandboxHero,
+  .sandboxColumns,
+  .sandboxPreviewGrid,
+  .oauthBoundaryGrid,
+  .oauthEnvList,
+  .oauthStageGrid,
+  .workspaceContractGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .integrationWorkspaceGrid,
+  .integrationWorkspaceStats {
+    grid-template-columns: 1fr;
+  }
+
+  .surfacePanel.wide,
+  .portfolioPanel.wide,
+  .kernelPanel.wide {
+    grid-column: auto;
+  }
+
+  .progressHero,
+  .kernelLoopStrip,
+  .scopeGuardrail {
+    grid-template-columns: 1fr;
+  }
+
+  .milestoneGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .phaseTrack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .commandStats,
+  .surfaceShortcutGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 14px;
+    gap: 14px;
+  }
+
+  .brand div:last-child {
+    display: block;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .navSectionLabel {
+    display: none;
+  }
+
+  .navItem {
+    width: 40px;
+  }
+
+  .workspace {
+    padding: 18px;
+  }
+
+  .topbar {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
+  .builderBand {
+    padding: 18px;
+  }
+
+  .buildProgress {
+    padding: 18px;
+  }
+
+  .roadmapLayer {
+    padding: 18px;
+  }
+
+  .portfolioPackLayer {
+    padding: 18px;
+  }
+
+  .runtimeKernelLayer {
+    padding: 18px;
+  }
+
+  .progressStats,
+  .milestoneGrid,
+  .kernelStatsGrid,
+  .phaseTrack,
+  .portfolioStats,
+  .nightModeColumns,
+  .testSummary,
+  .testActions,
+  .inboxSummaryGrid,
+  .timelineOverviewGrid,
+  .permissionsSummaryGrid,
+  .approvalLaneGrid,
+  .permissionsDecisionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .progressScore {
+    min-height: 104px;
+  }
+
+  .examples,
+  .commandStats,
+  .surfaceShortcutGrid,
+  .toolGrid,
+  .compactTools,
+  .connectorVisionGrid,
+  .connectorCatalogGrid,
+  .surfaceRouteGrid,
+  .readinessBoardGrid,
+  .readinessPathGrid,
+  .journeyGrid,
+  .readinessGrid,
+  .kernelLoopStrip,
+  .kernelLayerGrid,
+  .controlPlaneGrid,
+  .securityRuntimeGrid,
+  .securityPolicyGrid,
+  .deploymentGrid,
+  .deploymentLists,
+  .deploymentRuntimeGrid,
+  .deploymentRuntimeLists,
+  .autonomyRuntimeGrid,
+  .autonomyRuntimeLists,
+  .governanceRuntimeGrid,
+  .governanceRuntimeLists,
+  .kernelProofGrid,
+  .accountFamilyGrid,
+  .runnerOverview,
+  .runnerAreaGrid,
+  .runnerHistoryList.selectable,
+  .editorGrid,
+  .scenarioGrid,
+  .routeGrid,
+  .integrationWorkspaceStats {
+    grid-template-columns: 1fr;
+  }
+
+  .timelineEventItem {
+    grid-template-columns: 1fr;
+  }
+
+  .agentRow {
+    grid-template-columns: 1fr;
+  }
+
+  .promptActions {
+    display: grid;
+  }
+
+  .buildConsoleNote {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
