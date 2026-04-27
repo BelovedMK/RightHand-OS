@@ -309,6 +309,36 @@ test("test runner exposes customer-facing surface coverage separately from build
   assert.equal(runner.surfaceCoverage.summary.blocked, 0);
   assert.equal(runner.surfaceCoverage.summary.notRun > 0, true);
   assert.equal(runner.surfaceCoverage.surfaces.some((surface) => surface.id === "command" && surface.status === "ready"), true);
+  assert.equal(runner.routeCoverage.summary.integrations > 0, true);
+  assert.equal(runner.routeCoverage.summary.accounts > 0, true);
+  assert.equal(runner.routeCoverage.summary.permissions > 0, true);
+  assert.ok(
+    runner.routeCoverage.routes.some(
+      (route) =>
+        route.surface === "integrations" &&
+        route.id === "calendar" &&
+        route.route === "#/integrations/calendar" &&
+        route.recommendedProofScope === "integrations",
+    ),
+  );
+  assert.ok(
+    runner.routeCoverage.routes.some(
+      (route) =>
+        route.surface === "accounts" &&
+        route.id === "calendar" &&
+        route.route === "#/accounts/calendar" &&
+        route.proofCheckIds.includes("account_workspace_focus"),
+    ),
+  );
+  assert.ok(
+    runner.routeCoverage.routes.some(
+      (route) =>
+        route.surface === "permissions" &&
+        route.id === "browser" &&
+        route.route === "#/permissions/browser" &&
+        route.proofCheckIds.includes("approval_workspace_focus"),
+    ),
+  );
   assert.ok(
     runner.surfaceCoverage.surfaces.some(
       (surface) =>
@@ -586,6 +616,10 @@ test("integration contracts expose connector, account, and runner readiness", as
   assert.equal(runner.connectorCoverage.summary.partial >= 1, true);
   assert.ok(runner.connectorCoverage.families.some((family) => family.id === "calendar"));
   assert.ok(runner.connectorCoverage.families.every((family) => typeof family.detail === "string"));
+  assert.ok(runner.routeCoverage.routes.some((route) => route.surface === "integrations" && route.id === "calendar"));
+  assert.ok(runner.routeCoverage.routes.some((route) => route.surface === "accounts" && route.id === "calendar"));
+  assert.ok(runner.routeCoverage.routes.some((route) => route.surface === "permissions" && route.id === "browser"));
+  assert.ok(runner.routeCoverage.routes.every((route) => typeof route.detail === "string"));
 });
 
 test("approval center mirrors permission-focused readiness routes", async () => {

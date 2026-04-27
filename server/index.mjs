@@ -4913,6 +4913,155 @@ function summarizeConnectorCoverage(db, latestRun) {
   };
 }
 
+function summarizeWorkspaceRouteCoverage(db, history, surfaceCoverage) {
+  const latestRun = history[0] ?? null;
+  const connectorState = publicConnectorsResponse();
+  const accountState = publicAccountsResponse(db);
+  const recommendedSurfaceCoverageById = new Map(
+    (surfaceCoverage?.surfaces ?? []).map((surface) => [surface.id, surface]),
+  );
+  const foundation = buildIntegrationReadinessFoundation({
+    connectorState,
+    accountState,
+    latestRun,
+    recommendedSurfaceCoverageById,
+  });
+  const routeBlueprints = [
+    ...foundation.readinessBoard.map((item) => ({
+      id: item.id,
+      label: item.label,
+      surface: "integrations",
+      route: item.workspaceRoute,
+      stage: item.stage,
+      nextUnlock: item.nextUnlock,
+      customerValue: item.customerValue,
+      safetyBoundary: item.safetyBoundary,
+      recommendedProofScope: "integrations",
+      proofCheckIds: uniqueList(
+        [
+          ...item.proofCheckIds,
+          "integration_hub_foundation",
+          "connector_readiness_board",
+          "connector_readiness_paths",
+          "workspace_route_mappings",
+          "product_surface_routes",
+        ],
+        12,
+      ),
+    })),
+    ...foundation.readinessBoard
+      .filter((item) => item.recommendedSurface === "accounts")
+      .map((item) => ({
+        id: item.id,
+        label: item.label,
+        surface: "accounts",
+        route: buildWorkspaceRoute("accounts", item.id),
+        stage: item.stage,
+        nextUnlock: item.nextUnlock,
+        customerValue: item.customerValue,
+        safetyBoundary: item.safetyBoundary,
+        recommendedProofScope: "accounts",
+        proofCheckIds: uniqueList(
+          [
+            ...item.proofCheckIds,
+            "account_hub_foundation",
+            "account_workspace_routes",
+            "account_workspace_focus",
+            "workspace_route_mappings",
+            "product_surface_routes",
+          ],
+          12,
+        ),
+      })),
+    ...foundation.readinessBoard
+      .filter((item) => item.recommendedSurface === "permissions")
+      .map((item) => ({
+        id: item.id,
+        label: item.label,
+        surface: "permissions",
+        route: buildWorkspaceRoute("permissions", item.id),
+        stage: item.stage,
+        nextUnlock: item.nextUnlock,
+        customerValue: item.customerValue,
+        safetyBoundary: item.safetyBoundary,
+        recommendedProofScope: "permissions",
+        proofCheckIds: uniqueList(
+          [
+            ...item.proofCheckIds,
+            "approval_center_foundation",
+            "approval_workspace_routes",
+            "approval_workspace_focus",
+            "workspace_route_mappings",
+            "product_surface_routes",
+          ],
+          12,
+        ),
+      })),
+  ];
+
+  const routes = routeBlueprints.map((route) => {
+    const proofRun = latestExecutableRunForChecks(history, route.proofCheckIds);
+    const latestChecks = new Map((proofRun?.checks ?? []).map((check) => [check.id, check]));
+    const checks = route.proofCheckIds.map((checkId) => latestChecks.get(checkId)).filter(Boolean);
+    const totalChecks = route.proofCheckIds.length;
+    const passedChecks = checks.filter((check) => check.status === "passed").length;
+    const checksMapped = checks.length;
+    const status =
+      !proofRun ? "not_run"
+      : passedChecks === totalChecks ? "ready"
+      : passedChecks > 0 ? "partial"
+      : "blocked";
+
+    return {
+      id: route.id,
+      label: route.label,
+      surface: route.surface,
+      route: route.route,
+      stage: route.stage,
+      status,
+      nextUnlock: route.nextUnlock,
+      customerValue: route.customerValue,
+      safetyBoundary: route.safetyBoundary,
+      proofCheckIds: route.proofCheckIds,
+      proofCheckLabels: checks.map((check) => check.label),
+      proofChecks: route.proofCheckIds.map((checkId) => {
+        const check = latestChecks.get(checkId);
+        return {
+          id: checkId,
+          label: check?.label ?? checkId.replaceAll("_", " "),
+          status: check?.status ?? "not_run",
+          detail:
+            check?.detail ??
+            "Run the executable test runner to record proof for this focused workspace route.",
+        };
+      }),
+      checksMapped,
+      passedChecks,
+      recommendedProofScope: route.recommendedProofScope,
+      recommendedProofLabel: executableTestScopes[route.recommendedProofScope].label,
+      detail:
+        !proofRun
+          ? "Run the executable test runner to record proof for this focused workspace route."
+          : `${passedChecks}/${totalChecks} mapped proof checks are passing in the latest ${executableTestScopes[
+              route.recommendedProofScope
+            ].label.toLowerCase()} run; ${checksMapped}/${totalChecks} checks were recorded.`,
+    };
+  });
+
+  return {
+    summary: {
+      ready: routes.filter((route) => route.status === "ready").length,
+      partial: routes.filter((route) => route.status === "partial").length,
+      blocked: routes.filter((route) => route.status === "blocked").length,
+      notRun: routes.filter((route) => route.status === "not_run").length,
+      integrations: routes.filter((route) => route.surface === "integrations").length,
+      accounts: routes.filter((route) => route.surface === "accounts").length,
+      permissions: routes.filter((route) => route.surface === "permissions").length,
+    },
+    routes,
+  };
+}
+
 function publicTestRunner(db, options = {}) {
   const requestedScope = options.scope === "all" || options.scope == null ? "all" : normalizeExecutableTestScope(options.scope);
   const history = (db.testRuns ?? [])
@@ -4924,6 +5073,7 @@ function publicTestRunner(db, options = {}) {
   const surfaceCoverage = summarizeSurfaceCoverage(history);
   const surfaceValidation = validateProductSurfaceProofBlueprints();
   const scopeCoverage = summarizeScopeCoverage(db, requestedScope);
+  const routeCoverage = summarizeWorkspaceRouteCoverage(db, history, surfaceCoverage);
   return {
     testRunnerRuntimeVersion,
     latestRun,
@@ -4936,6 +5086,7 @@ function publicTestRunner(db, options = {}) {
     },
     trend: summarizeRunnerTrend(history),
     surfaceCoverage,
+    routeCoverage,
     scopeCoverage,
     currentScope: requestedScope,
     availableScopes: Object.entries(executableTestScopes).map(([id, definition]) => ({
