@@ -813,6 +813,14 @@ test("roadmap moves from alpha packaging into real connector alpha", () => {
   assert.ok(realConnectorPhase?.milestones.some((milestone) => milestone.label === "Google Calendar OAuth sandbox" && milestone.status === "done"));
   assert.ok(realConnectorPhase?.milestones.some((milestone) => milestone.label === "Approval-gated calendar write" && milestone.status === "done"));
   assert.ok(roadmap.activePhases.some((phase) => phase.id === "phase_4_runtime_autonomy"));
+  assert.ok(roadmap.phases.some((phase) => phase.id === "phase_7_open_source_launch"));
+  assert.ok(roadmap.phases.some((phase) => phase.id === "phase_8_public_demo_website"));
+  assert.ok(roadmap.phases.some((phase) => phase.id === "phase_9_contributor_ecosystem"));
+  assert.ok(
+    roadmap.phases
+      .find((phase) => phase.id === "phase_7_open_source_launch")
+      ?.milestones.some((milestone) => milestone.label === "Contribution and security docs"),
+  );
   assert.equal(roadmap.nextBuild.label, "Token vault and disabled write endpoint");
   assert.equal(roadmap.nextBuild.status, "current");
 });

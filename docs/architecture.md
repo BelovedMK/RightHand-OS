@@ -633,6 +633,9 @@ MVP Foundation
   -> Runtime Autonomy
   -> Skill And Memory OS
   -> Personal OS
+  -> Open Source Launch
+  -> Public Demo Website
+  -> Contributor Ecosystem
 ```
 
 Current roadmap runtime:
@@ -680,6 +683,11 @@ This phase covers reusable skill files, a skill registry and loader, memory
 control, run learning summaries, session search, skill tests, and user-approved
 skill evolution. These ideas were partly implied by long-term memory and plugin
 loading, but they now have a named roadmap home.
+
+The open-source launch phases keep GitHub packaging, screenshots, demo media,
+contribution docs, security policy, issue templates, public demo URL,
+website/domain, release versions, and skill/connector contribution guides
+visible as product adoption work rather than forgotten polish.
 
 The portfolio pack is the demo and interview story generated from the same
 runtime contracts. It packages the product pitch, proof loop, architecture

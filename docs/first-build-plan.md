@@ -1002,6 +1002,58 @@ agent OS should become more useful over time by turning repeated work into
 reusable skills and governed memory. This is roadmap-only for now; no skill
 runtime is implemented in this pause window.
 
+## Phase 40: Open Source Launch Roadmap
+
+Why:
+
+RightHand OS is now on GitHub, but an open-source project does not become
+understandable just because the source code is public. OpenClaw-style adoption
+needs trust, clarity, installability, demo proof, contribution paths, and a
+simple story that a visitor can understand in a few seconds.
+
+Deliverables:
+
+- stronger README hero that explains RightHand OS in five seconds
+- simple quick start covering `npm install`, `npm run api`, `npm run dev`, `npm test`, and `npm run build`
+- "Why RightHand OS?" section comparing the product with chatbots, coding agents, and workflow builders
+- architecture diagram showing command, runtime, connectors, approvals, memory, audit, and UI surfaces
+- roadmap checklist that separates active alpha work from future claims
+- screenshots from the local app
+- short GIF or video demo showing prompt to agent, proof, approval, and result
+- `CONTRIBUTING.md`
+- `SECURITY.md`
+- GitHub issue templates for bug reports, feature requests, connector ideas, and skill ideas
+- GitHub topics/tags: `ai-agents`, `agent-runtime`, `local-first`, `personal-ai`, `llm`, `tool-use`, `automation`, and `workflow-automation`
+- cleaner docs structure for architecture, runtime, connectors, skills, deployment, and roadmap
+- public demo URL after deployment is ready
+- GitHub repository website field pointing to the public demo
+- product website or domain after the demo is stable
+- release versions after install and upgrade steps are repeatable
+- contributor guide for building new skills and connectors
+
+Execution order:
+
+1. GitHub trust layer: README hero, quick start, why section, license clarity, and roadmap checklist.
+2. Visual proof layer: screenshots, GIF/video demo, and architecture diagram.
+3. Contributor safety layer: `CONTRIBUTING.md`, `SECURITY.md`, issue templates, and good-first contribution labels.
+4. Public demo layer: deploy the app, publish a demo URL, and connect it to the GitHub repo website field.
+5. Ecosystem layer: skill and connector contribution guide, examples, tests, and release tags.
+
+Success:
+
+RightHand OS becomes easy for a stranger to understand, run, trust, and
+contribute to. The GitHub repo should feel like a real open-source product
+home, not just a code dump.
+
+Status:
+
+- GitHub repo exists
+- MIT license exists
+- README exists
+- local quick-start commands exist, but need stronger packaging
+- tests and build are passing locally
+- screenshots, GIF/video, issue templates, `CONTRIBUTING.md`, `SECURITY.md`, public demo URL, domain, release tags, and contributor ecosystem docs are planned
+
 ## First Demo Script
 
 Prompt:

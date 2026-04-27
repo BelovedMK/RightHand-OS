@@ -50,6 +50,7 @@ Example prompts:
   - saved drafts
   - starter scenarios
   - product-surface shortcuts
+  - focused next-route cards for Integrations, Accounts, and Permissions
 - Agents workspace
 - Timeline / run proof
 - Permissions workspace
@@ -199,6 +200,7 @@ bind a local port inside restricted environments.
 - The executable runner now proves customer-facing routes separately from Build Console so sidebar pages like `#/integrations`, `#/accounts`, and `#/permissions` stay honest product surfaces instead of console fragments.
 - The runner now also records dedicated customer-workspace proof for `#/agents`, `#/inbox`, and `#/timeline`, so saved-agent editing, inbox state transitions, and run-ledger timeline proof are validated as product behavior rather than only inferred from lower-level runtime contracts.
 - Command, Agents, Inbox, and Timeline now each own a first-class scoped proof lane, so those pages can trigger local validation directly instead of routing basic proof refreshes through Build Console.
+- Command now also exposes route-aware product cards so connector, account, and approval work opens the exact customer-facing workspace hash instead of dropping users onto generic top-level pages.
 - Integration Hub and Accounts can now trigger their own scoped local proof runs from the product pages while still reading the same stored runner history and keeping deeper diagnostics inside Build Console.
 - Permissions can now trigger its own scoped proof lane, so approval routing and governed workspace contracts can be refreshed from the customer-facing safety surface instead of only from Build Console.
 - The Integration Hub page now includes customer-facing connector journeys, staged-provider counts, and latest proof totals while Build Console stays the internal founder surface.
@@ -298,6 +300,9 @@ real account writes.
 - Phase 4: Runtime Autonomy - active in parallel with a streaming contract
 - Phase 5: Skill And Memory OS - future
 - Phase 6: Personal OS - future
+- Phase 7: Open Source Launch - next
+- Phase 8: Public Demo Website - future
+- Phase 9: Contributor Ecosystem - future
 
 The active Phase 3 focus is a safe real-connector alpha. Read-only calendar
 inspection, OAuth boundary modeling, connector proof, and the calendar write
@@ -309,6 +314,26 @@ Hermes/OpenClaw roadmap insight: RightHand OS needs an explicit Skill And Memory
 OS layer before the broader Personal OS phase. This future layer will add skill
 files, skill loading, user-editable memory, run learning summaries, session
 search, skill tests, and user-approved skill evolution.
+
+Open-source launch roadmap:
+
+- README hero that explains RightHand OS in five seconds.
+- Simple quick start for local setup: install, run API, run web app, run tests.
+- "Why RightHand OS?" positioning against chatbots, coding agents, and workflow builders.
+- Architecture diagram showing command, runtime, connectors, approvals, memory, audit, and UI surfaces.
+- Roadmap checklist that separates active alpha work from future claims.
+- Screenshots from the local app.
+- Short GIF or video demo of prompt-to-agent-to-proof.
+- `CONTRIBUTING.md` for contributors.
+- `SECURITY.md` for vulnerability reporting and safe disclosure.
+- GitHub issue templates for bugs, feature requests, connector ideas, and skill ideas.
+- GitHub topics/tags such as `ai-agents`, `agent-runtime`, `local-first`, `personal-ai`, `tool-use`, and `workflow-automation`.
+- Cleaner docs structure for architecture, runtime, connectors, skills, deployment, and roadmap.
+- Public demo URL once deployment is ready.
+- GitHub repo website field pointing to the public demo.
+- Product website or domain after the demo is stable.
+- Release versions after the alpha has repeatable install and upgrade steps.
+- Contributor guide for building new skills and connectors.
 
 Latest local alpha upgrades:
 

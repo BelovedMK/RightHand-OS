@@ -395,6 +395,20 @@ type ApprovalCenterResponse = {
   nextActions: string[];
 };
 
+type CommandWorkspaceRouteCard = {
+  id: string;
+  label: string;
+  surface: SurfaceId;
+  focusId: string | null;
+  stage: string;
+  proofStatus: string;
+  proofLabel: string;
+  customerValue: string;
+  safetyBoundary: string;
+  workspaceRoute: string;
+  nextUnlock: string;
+};
+
 type NightBuildRule = {
   label: string;
   detail: string;
@@ -2522,45 +2536,6 @@ function App() {
   const commandSurfaceCoverageById = new Map(
     (testRunner?.surfaceCoverage?.surfaces ?? []).map((surface) => [surface.id, surface] as const),
   );
-  const commandShortcuts = [
-    {
-      surface: "agents" as const,
-      label: "Agents",
-      detail: `${savedAgents.length} saved agents · ${activeCount} active`,
-    },
-    {
-      surface: "inbox" as const,
-      label: "Inbox",
-      detail: `${unreadInboxCount} unread · ${actionRequiredInboxCount} need attention`,
-    },
-    {
-      surface: "timeline" as const,
-      label: "Timeline",
-      detail: `${runHistory.length} recorded runs · ${latestRun?.status ?? "no recent run"}`,
-    },
-    {
-      surface: "permissions" as const,
-      label: "Permissions",
-      detail: `${approvalCenter?.summary.pendingApprovals ?? pendingApprovalCount} pending approvals · ${
-        approvalCenter?.summary.readyFamilies ?? 0
-      } safety layers proof-ready`,
-    },
-    {
-      surface: "integrations" as const,
-      label: "Integration Hub",
-      detail: `${readyConnectors.length} ready connectors · ${lockedConnectors.length} staged next`,
-    },
-    {
-      surface: "accounts" as const,
-      label: "Accounts",
-      detail: `${accountHub?.summary.stagedProviders ?? integrationProviders.length} staged providers · ${
-        accountHub?.summary.readyFamilies ?? 0
-      } families proof-ready`,
-    },
-  ].map((shortcut) => ({
-    ...shortcut,
-    proof: commandSurfaceCoverageById.get(shortcut.surface) ?? null,
-  }));
   const providerUnlockCount =
     integrationHub?.summary.unlocksMapped ??
     integrationProviders.reduce((sum, provider) => sum + provider.unlocks.length, 0);
@@ -2732,6 +2707,104 @@ function App() {
     permissionReadinessRoutes.find((route) => route.id === focusedPermissionWorkspaceRoute?.id) ??
     permissionReadinessRoutes[0] ??
     null;
+  const commandShortcuts = [
+    {
+      surface: "agents" as const,
+      focusId: null,
+      label: "Agents",
+      detail: `${savedAgents.length} saved agents · ${activeCount} active`,
+    },
+    {
+      surface: "inbox" as const,
+      focusId: null,
+      label: "Inbox",
+      detail: `${unreadInboxCount} unread · ${actionRequiredInboxCount} need attention`,
+    },
+    {
+      surface: "timeline" as const,
+      focusId: null,
+      label: "Timeline",
+      detail: `${runHistory.length} recorded runs · ${latestRun?.status ?? "no recent run"}`,
+    },
+    {
+      surface: "permissions" as const,
+      focusId: selectedPermissionWorkspaceRoute?.id ?? permissionReadinessRoutes[0]?.id ?? null,
+      label: "Permissions",
+      detail: `${approvalCenter?.summary.pendingApprovals ?? pendingApprovalCount} pending approvals · ${
+        approvalCenter?.summary.readyFamilies ?? 0
+      } safety layers proof-ready`,
+    },
+    {
+      surface: "integrations" as const,
+      focusId: selectedIntegrationFamily?.id ?? integrationFamilies[0]?.id ?? null,
+      label: "Integration Hub",
+      detail: `${readyConnectors.length} ready connectors · ${lockedConnectors.length} staged next`,
+    },
+    {
+      surface: "accounts" as const,
+      focusId: selectedAccountWorkspaceRoute?.id ?? accountWorkspaceRoutes[0]?.id ?? null,
+      label: "Accounts",
+      detail: `${accountHub?.summary.stagedProviders ?? integrationProviders.length} staged providers · ${
+        accountHub?.summary.readyFamilies ?? 0
+      } families proof-ready`,
+    },
+  ].map((shortcut) => ({
+    ...shortcut,
+    proof: commandSurfaceCoverageById.get(shortcut.surface) ?? null,
+  }));
+  const commandWorkspaceRoutes: CommandWorkspaceRouteCard[] = [
+    ...(selectedIntegrationReadinessCard
+      ? [
+          {
+            id: `integrations:${selectedIntegrationReadinessCard.id}`,
+            label: selectedIntegrationReadinessCard.label,
+            surface: selectedIntegrationReadinessCard.recommendedSurface as SurfaceId,
+            focusId: selectedIntegrationReadinessCard.id,
+            stage: selectedIntegrationReadinessCard.stage,
+            proofStatus: selectedIntegrationReadinessCard.proofStatus,
+            proofLabel: selectedIntegrationReadinessCard.proofLabel,
+            customerValue: selectedIntegrationReadinessCard.customerValue,
+            safetyBoundary: selectedIntegrationReadinessCard.safetyBoundary,
+            workspaceRoute: selectedIntegrationReadinessCard.workspaceRoute,
+            nextUnlock: selectedIntegrationReadinessCard.nextUnlock,
+          },
+        ]
+      : []),
+    ...(selectedAccountWorkspaceRoute
+      ? [
+          {
+            id: `accounts:${selectedAccountWorkspaceRoute.id}`,
+            label: selectedAccountWorkspaceRoute.label,
+            surface: "accounts" as SurfaceId,
+            focusId: selectedAccountWorkspaceRoute.id,
+            stage: selectedAccountWorkspaceRoute.stage,
+            proofStatus: selectedAccountWorkspaceRoute.proofStatus,
+            proofLabel: selectedAccountWorkspaceRoute.proofLabel,
+            customerValue: selectedAccountWorkspaceRoute.customerValue,
+            safetyBoundary: selectedAccountWorkspaceRoute.safetyBoundary,
+            workspaceRoute: selectedAccountWorkspaceRoute.workspaceRoute,
+            nextUnlock: selectedAccountWorkspaceRoute.nextUnlock,
+          },
+        ]
+      : []),
+    ...(selectedPermissionWorkspaceRoute
+      ? [
+          {
+            id: `permissions:${selectedPermissionWorkspaceRoute.id}`,
+            label: selectedPermissionWorkspaceRoute.label,
+            surface: "permissions" as SurfaceId,
+            focusId: selectedPermissionWorkspaceRoute.id,
+            stage: selectedPermissionWorkspaceRoute.stage,
+            proofStatus: selectedPermissionWorkspaceRoute.proofStatus,
+            proofLabel: selectedPermissionWorkspaceRoute.proofLabel,
+            customerValue: selectedPermissionWorkspaceRoute.customerValue,
+            safetyBoundary: selectedPermissionWorkspaceRoute.safetyBoundary,
+            workspaceRoute: selectedPermissionWorkspaceRoute.workspaceRoute,
+            nextUnlock: selectedPermissionWorkspaceRoute.nextUnlock,
+          },
+        ]
+      : []),
+  ];
   const providerApprovalHighlights = accountHubProviders
     .filter((provider) => provider.approvalGates.length > 0)
     .slice(0, 4);
@@ -5674,7 +5747,7 @@ function App() {
               hidden for customers when the core product is ready.
             </span>
           </div>
-          <button className="secondaryButton" onClick={() => setActiveSurface("command")}>
+          <button className="secondaryButton" onClick={() => navigateToSurface("command")}>
             <Bot size={16} />
             Back to Product
           </button>
@@ -5773,7 +5846,7 @@ function App() {
                 <button
                   className="surfaceShortcut"
                   key={shortcut.surface}
-                  onClick={() => navigateToSurface(shortcut.surface)}
+                  onClick={() => navigateToSurface(shortcut.surface, shortcut.focusId)}
                 >
                   <strong>{shortcut.label}</strong>
                   <span>{shortcut.detail}</span>
@@ -5839,6 +5912,47 @@ function App() {
             )}
           </article>
         </section>
+
+        {commandWorkspaceRoutes.length ? (
+          <section className="surfacePanel wide">
+            <div className="cardHeader compact">
+              <div>
+                <h2>Next Product Routes</h2>
+                <small>Open the exact customer workspace that owns the next connector, account, or approval step.</small>
+              </div>
+              <ChevronRight size={18} />
+            </div>
+            <div className="scenarioGrid">
+              {commandWorkspaceRoutes.map((route) => (
+                <button
+                  className={`scenarioCard ${route.proofStatus === "ready" ? "works_now" : "needs_connector"}`}
+                  key={route.id}
+                  onClick={() => navigateToSurface(route.surface, route.focusId)}
+                >
+                  <div className="scenarioHeader">
+                    <div>
+                      <strong>{route.label}</strong>
+                      <span>{surfaceCtaLabel(route.surface).replace("Open ", "")}</span>
+                    </div>
+                    <small>{journeyStatusLabel(route.stage)}</small>
+                  </div>
+                  <p>{route.customerValue}</p>
+                  <div className={`proofBadge ${route.proofStatus}`}>
+                    <strong>{proofStatusLabel(route.proofStatus)}</strong>
+                    <span>{route.proofLabel}</span>
+                  </div>
+                  <div className="connectorBlockers compact">
+                    <span>{route.workspaceRoute}</span>
+                    <span>Next unlock: {route.nextUnlock}</span>
+                  </div>
+                  <div className="scenarioSignals">
+                    <span>{route.safetyBoundary}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {renderProductWorkspaceContract("command")}
 
@@ -6061,7 +6175,15 @@ function App() {
               ) : (
                 <p className="emptyState">Risky actions will wait here.</p>
               )}
-              <button className="secondaryButton fullWidth" onClick={() => navigateToSurface("permissions")}>
+              <button
+                className="secondaryButton fullWidth"
+                onClick={() =>
+                  navigateToSurface(
+                    "permissions",
+                    selectedPermissionWorkspaceRoute?.id ?? permissionReadinessRoutes[0]?.id ?? null,
+                  )
+                }
+              >
                 <ShieldCheck size={16} />
                 Open Permissions
               </button>
@@ -6078,7 +6200,10 @@ function App() {
                   <span>{approval}</span>
                 </div>
               ))}
-              <button className="secondaryButton fullWidth" onClick={() => navigateToSurface("integrations")}>
+              <button
+                className="secondaryButton fullWidth"
+                onClick={() => navigateToSurface("integrations", selectedIntegrationFamily?.id ?? integrationFamilies[0]?.id ?? null)}
+              >
                 <PlugZap size={16} />
                 Open Integration Hub
               </button>
@@ -6146,7 +6271,10 @@ function App() {
                 </div>
               ))}
               {integrationProviders.length ? (
-                <button className="secondaryButton fullWidth" onClick={() => navigateToSurface("integrations")}>
+                <button
+                  className="secondaryButton fullWidth"
+                  onClick={() => navigateToSurface("integrations", selectedIntegrationFamily?.id ?? integrationFamilies[0]?.id ?? null)}
+                >
                   <ChevronRight size={16} />
                   Review Connector Readiness
                 </button>
@@ -6180,7 +6308,7 @@ function App() {
                   <h2>Saved Agents</h2>
                   <small>{savedAgents.length} total · {activeCount} active · {pausedCount} paused</small>
                 </div>
-                <button className="secondaryButton compactButton" onClick={() => setActiveSurface("command")}>
+                <button className="secondaryButton compactButton" onClick={() => navigateToSurface("command")}>
                   <Plus size={16} />
                   New Agent
                 </button>
@@ -7552,7 +7680,12 @@ function App() {
               ) : (
                 <p className="emptyState">Provider approval gates will appear once staged connectors are loaded.</p>
               )}
-              <button className="secondaryButton fullWidth" onClick={() => navigateToSurface("accounts")}>
+              <button
+                className="secondaryButton fullWidth"
+                onClick={() =>
+                  navigateToSurface("accounts", selectedAccountWorkspaceRoute?.id ?? accountWorkspaceRoutes[0]?.id ?? null)
+                }
+              >
                 <KeyRound size={16} />
                 Open Accounts
               </button>

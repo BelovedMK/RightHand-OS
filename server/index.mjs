@@ -1829,6 +1829,98 @@ const productRoadmap = {
         },
       ],
     },
+    {
+      id: "phase_7_open_source_launch",
+      title: "Open Source Launch",
+      status: "future",
+      progress: 0,
+      promise: "Make the GitHub repo instantly understandable, trustworthy, and easy to run.",
+      milestones: [
+        {
+          label: "README hero and quick start",
+          status: "next",
+          detail: "Explain RightHand OS in five seconds and show install, API, web, test, and build commands.",
+        },
+        {
+          label: "Why RightHand OS",
+          status: "next",
+          detail: "Position the product against chatbots, coding agents, and workflow builders without overclaiming.",
+        },
+        {
+          label: "Architecture diagram and roadmap checklist",
+          status: "next",
+          detail: "Show command, runtime, connectors, approvals, memory, audit, UI surfaces, and honest phase status.",
+        },
+        {
+          label: "Screenshots and short demo media",
+          status: "next",
+          detail: "Add visual proof from the local app plus a GIF or video of prompt-to-agent-to-proof.",
+        },
+        {
+          label: "Contribution and security docs",
+          status: "next",
+          detail: "Add CONTRIBUTING.md, SECURITY.md, issue templates, and GitHub topics/tags.",
+        },
+      ],
+    },
+    {
+      id: "phase_8_public_demo_website",
+      title: "Public Demo Website",
+      status: "future",
+      progress: 0,
+      promise: "Give non-developers a live URL where they can understand and try the product.",
+      milestones: [
+        {
+          label: "Deploy public alpha demo",
+          status: "next",
+          detail: "Publish a hosted demo URL once the local app can be safely deployed.",
+        },
+        {
+          label: "Connect GitHub website field",
+          status: "next",
+          detail: "Point the GitHub repo website field to the public demo URL.",
+        },
+        {
+          label: "Product website or domain",
+          status: "next",
+          detail: "Add a stable website or domain after the demo is useful enough to share.",
+        },
+        {
+          label: "Release versions",
+          status: "next",
+          detail: "Tag alpha releases after install and upgrade steps are repeatable.",
+        },
+      ],
+    },
+    {
+      id: "phase_9_contributor_ecosystem",
+      title: "Contributor Ecosystem",
+      status: "future",
+      progress: 0,
+      promise: "Let outside builders extend RightHand OS with skills, connectors, examples, and tests.",
+      milestones: [
+        {
+          label: "Skill contributor guide",
+          status: "next",
+          detail: "Document how future reusable skills should be structured, reviewed, tested, and evolved.",
+        },
+        {
+          label: "Connector contributor guide",
+          status: "next",
+          detail: "Document manifest rules, permission boundaries, schema validation, and approval gates.",
+        },
+        {
+          label: "Examples and templates",
+          status: "next",
+          detail: "Add starter examples for new skills, connectors, issue reports, and proof tests.",
+        },
+        {
+          label: "Good-first contribution path",
+          status: "next",
+          detail: "Label small documentation, connector, skill, and test tasks for new contributors.",
+        },
+      ],
+    },
   ],
 };
 
